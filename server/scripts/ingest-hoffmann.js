@@ -1,7 +1,7 @@
 // Ingests Marc Hoffmann's OWN Stochastic Calculus lecture notes (Master MATH
 // & MASEF), published on his teaching page
-// https://www.ceremade.dauphine.fr/~hoffmann/static4/teaching (PDFs hosted
-// on Clément Cosco's page), as a new course: one lesson per chapter. Chapter 1
+// https://www.ceremade.dauphine.fr/~hoffmann/static4/teaching (PDFs now
+// hosted on his own page under data/medias/), as a new course: one lesson per chapter. Chapter 1
 // (18pp) is decomposed in page windows aligned on its own sections so no
 // window is too long; the lesson intro is written once, from the full block
 // list. Idempotent: skips lessons that already have blocks.
@@ -16,7 +16,7 @@ const COURSE = {
   title: COURSE_TITLE,
   teacher: 'Marc Hoffmann',
   description:
-    "The actual MASEF Stochastic Calculus lectures (UE fondamentale, 6 ECTS), from Marc Hoffmann's own chapter notes published on his teaching page (ceremade.dauphine.fr/~hoffmann/static4/teaching; PDFs hosted by Clément Cosco). Chapter 1: Brownian motion as a Gaussian process. Chapter 2: Brownian motion as a Markov process (marked 'in progress' by the teacher — re-ingest when he posts the final version). Further chapters will be added as they appear. The 'Stochastic Calculus' course in this app keeps Justin Salez's notes as a parallel reference for the same syllabus.",
+    "The actual MASEF Stochastic Calculus lectures (UE fondamentale, 6 ECTS), from Marc Hoffmann's own chapter notes published on his teaching page (ceremade.dauphine.fr/~hoffmann/static4/teaching). Chapter 1: Brownian motion as a Gaussian process. Chapter 2: Brownian motion as a Markov process. Chapter 3: Brownian motion as a martingale. Chapter 4: Continuous semimartingales. Further chapters will be added as they appear. The 'Stochastic Calculus' course in this app keeps Justin Salez's notes as a parallel reference for the same syllabus.",
 };
 
 const CHAPTERS = [
@@ -38,7 +38,35 @@ const CHAPTERS = [
     number: 2,
     title: 'Brownian motion as a Markov process',
     filename: 'hoffmann-ch2.pdf',
-    windows: [[1, 6]],
+    // Final 12pp version (replaced the 6pp "in progress" draft on 2026-10-04).
+    // Sections start on pp. 1, 3, 6, 8, 11.
+    windows: [
+      [1, 5],
+      [6, 12],
+    ],
+  },
+  {
+    number: 3,
+    title: 'Brownian motion as a martingale',
+    filename: 'hoffmann-ch3.pdf',
+    // Sections start on pp. 1, 3, 4, 6, 7, 12, 14.
+    windows: [
+      [1, 6],
+      [7, 11],
+      [12, 15],
+    ],
+  },
+  {
+    number: 4,
+    title: 'Continuous semimartingales',
+    filename: 'hoffmann-ch4.pdf',
+    // Sections start on pp. 1, 5, 6, 9, 20 (section 4 is long: split at 14).
+    windows: [
+      [1, 5],
+      [6, 8],
+      [9, 14],
+      [15, 20],
+    ],
   },
 ];
 

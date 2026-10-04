@@ -17,8 +17,10 @@ const SOURCES = {
   'valuation-bouchard.pdf': 'http://www.ressources-actuarielles.net/EXT/ISFA/fp-isfa.nsf/0/063a577cf80dcbbbc125735000356c88/$FILE/PolyMathFi.pdf',
   'mcmc-robert.pdf': 'https://www.ceremade.dauphine.fr/~xian/coursMC.pdf',
   'lob-survey.pdf': 'https://arxiv.org/pdf/1012.0349',
-  'hoffmann-ch1.pdf': 'https://www.ceremade.dauphine.fr/~cosco/Chapter1.pdf',
-  'hoffmann-ch2.pdf': 'https://www.ceremade.dauphine.fr/~cosco/Chapter2_in_progress.pdf',
+  'hoffmann-ch1.pdf': 'https://www.ceremade.dauphine.fr/~hoffmann/data/medias/chapter1.pdf',
+  'hoffmann-ch2.pdf': 'https://www.ceremade.dauphine.fr/~hoffmann/data/medias/chapter2.pdf',
+  'hoffmann-ch3.pdf': 'https://www.ceremade.dauphine.fr/~hoffmann/data/medias/chapter3.pdf',
+  'hoffmann-ch4.pdf': 'https://www.ceremade.dauphine.fr/~hoffmann/data/medias/chapter4.pdf',
   'var-roncalli.pdf': 'http://www.thierry-roncalli.com/download/FRM-Lectures.pdf',
   // Only surviving copy of the Henon-Turinici notes: the Wayback Machine ('id_' = raw file).
   'courbe-turinici.pdf':

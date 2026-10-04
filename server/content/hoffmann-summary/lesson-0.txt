@@ -1,0 +1,869 @@
+===LESSON===
+TITLE: Summary — Chapters 1 to 4 in three hours
+DESCRIPTION: Everything in Hoffmann's notes so far (Ch. 1 Gaussian process, Ch. 2 Markov process, Ch. 3 martingale, Ch. 4 continuous semimartingales), condensed to 29 statements you can read in about three hours: every definition and theorem you need to follow the next lecture, each with a short explanation and the proof idea. Chapter 4 gets the most room, because that is where the course is now.
+INTRO:
+**What this is.** Hoffmann's four chapters (65 pages) condensed into 29 statements. Each one has the statement in Hoffmann's notation, a short **Explanation** of what it says, and a **Deep dive** with the idea of the proof: which tool is used and where the hypotheses matter. Full proofs are left to the chapters. Hoffmann's own numbers are in each title (for example "Ch4 Thm 20"), so you can find the page in his PDF during the lecture.
+
+**Reading plan (about 3 h).** Turn the *Explanations* toggle on and leave *Tutor's notes* on. Read the Deep dives for the blocks marked with the highlighter (*Shortcut* pill). Skim the others.
+
+| Part | Content | Time |
+|---|---|---|
+| 1 | Ch. 1: Gaussian spaces, construction of BM, Kolmogorov, Wiener measure | 30 min |
+| 2 | Ch. 2: Markov and strong Markov, semigroup, Blumenthal, reflection, quadratic variation | 35 min |
+| 3 | Ch. 3: filtrations, stopping times, continuous martingales, optional stopping, Wald | 40 min |
+| 4 | Ch. 4: finite variation, local martingales, the bracket \(\langle M\rangle\), semimartingales | 65 min |
+| 5 | Cheat sheet and what comes next | 10 min |
+
+**Where the course is.** By 1 October the lectures had covered at most Chapter 4. Chapter 4 ends with the definition of a continuous semimartingale \(X = X_0 + M + V\) and its bracket. The natural next step, and so probably tomorrow's lecture, is the **stochastic integral** \(\int H\,dX\), then **Itô's formula**. Part 5 says what to expect and which facts from Chapter 4 will be used.
+
+**Standing conventions.** All processes are continuous unless stated otherwise. From Ch. 3 §1 on, filtrations satisfy the *usual conditions* (right-continuous and complete). \(s\wedge t = \min(s,t)\). \(X^\tau_t = X_{t\wedge\tau}\) is the process stopped at \(\tau\).
+
+===NOTE===
+TITLE: Part 1 — Chapter 1: Brownian motion as a Gaussian process (≈30 min)
+CONTENT:
+The idea of Chapter 1: **a Brownian motion is a Gaussian process, so it is described by its covariance \(\mathbb{E}[B_sB_t] = s\wedge t\), and everything about it reduces to Hilbert-space geometry in \(L^2\).** Hoffmann builds \(B\) as an isometry from \(L^2(\mathbb{R}_+, dt)\) into \(L^2(\Omega)\), \(B_t = X(\mathbf 1_{[0,t]})\). This gives the Wiener integral \(\int f\,dB\) at no extra cost. Then two questions remain: are the paths continuous (Kolmogorov), and does the law depend on the construction (the Wiener measure)?
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch1 Def 1, Prop 2 — Gaussian variables, and limits of Gaussians
+IMPORTANCE: half imp
+HIGHLIGHT: 1
+STATEMENT:
+\(X \sim \mathcal N(0,1)\) if its law has density \(\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\). \(Y\) is **Gaussian** if \(Y = m + \sigma X\) with \(m\in\mathbb R\), \(\sigma\ge 0\), \(X\sim\mathcal N(0,1)\). Its characteristic function is \(\mathbb E[e^{itY}] = e^{itm - \frac12 t^2\sigma^2}\).
+
+**Proposition 2.** If \(Y_n\) are Gaussian and \(Y_n \xrightarrow{\mathbb P} Y\), then \(Y\) is Gaussian and \(Y_n \to Y\) in \(L^p\) for every \(p\ge 1\).
+PROOF: (none)
+REFRESH:
+**Uniform integrability** (Ch1 Lemma 3): \(\sup_i \mathbb E[|X_i|\mathbf 1_{|X_i|>a}] \to 0\) as \(a\to\infty\). It holds if \(\sup_i\mathbb E|X_i|^p<\infty\) for some \(p>1\). Convergence in probability together with UI gives \(L^1\) convergence.
+EXPLANATION:
+This proposition says that **the Gaussian family is closed under limits in probability**, and that for Gaussians such a limit is automatically a limit in every \(L^p\). This is what lets Hoffmann take \(L^2\) closures of spans of Gaussian variables (Gaussian spaces) and stay inside the Gaussian world. It is used again for the Wiener integral, which is an \(L^2\) limit of finite sums of Gaussian increments.
+DEEP:
+**Goal:** show that \(Y\) is \(\mathcal N(m,\sigma^2)\) with \(m = \lim m_n\) and \(\sigma^2 = \lim\sigma_n^2\), then upgrade the convergence.
+
+**Step 1 (variances).** Convergence in probability implies convergence in law, so \(e^{itm_n - \frac12t^2\sigma_n^2} \to \mathbb E[e^{itY}]\) for every \(t\). Taking moduli, \(e^{-\frac12t^2\sigma_n^2}\) converges, so \(\sigma_n^2 \to \sigma^2_\infty\in[0,\infty]\). The value \(\infty\) is impossible: the limit characteristic function would vanish for \(t\ne0\), but it is continuous with value 1 at 0.
+
+**Step 2 (means).** Now \(e^{itm_n}\) converges for every \(t\). If \((m_n)\) is bounded, two subsequential limits \(m, m'\) satisfy \(e^{itm}=e^{itm'}\) for all \(t\), so \(m=m'\) and the sequence converges. If \(m_{n_k}\to+\infty\), then \(\mathbb P(Y_{n_k}\le m_{n_k}) = \frac12\) by symmetry, which forces \(F_Y(a)\le\frac12\) for every \(a\). That contradicts \(F_Y(a)\to1\). So \(Y\sim\mathcal N(m,\sigma^2_\infty)\).
+
+**Step 3 (\(L^p\)).** Since \(m_n\) and \(\sigma_n^2\) are bounded, \(\sup_n\mathbb E|Y_n - Y|^{p'} < \infty\) for every \(p'\) (Gaussian moments are finite). So \(|Y_n-Y|^p\) is UI, and Lemma 3 gives \(\mathbb E|Y_n-Y|^p\to0\).
+
+*Where the Gaussian hypothesis matters:* only in Step 1, where the characteristic function has an explicit form. For general variables none of this holds.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch1 Def 4–5, Prop 7, Cor 8 — Gaussian spaces: orthogonal = independent, conditioning = projection
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+A **Gaussian space** is a closed subspace of \(L^2(\Omega,\mathcal F,\mathbb P)\) all of whose elements are centred Gaussian variables. \((X_t)_{t\in T}\) is a **Gaussian process** if every finite linear combination \(\sum\lambda_jX_{t_j}\) is centred Gaussian (equivalently, \(\overline{\mathrm{vect}}\{X_t\}\) is a Gaussian space). Its law is determined by its covariances \(\mathbb E[X_sX_t]\).
+
+**Prop 7.** If \(G_i\), \(i\in I\), are subspaces of one Gaussian space \(G\), then the \(\sigma(G_i)\) are independent **if and only if** the \(G_i\) are pairwise orthogonal in \(L^2\).
+
+**Cor 8.** Let \(G'\subset G\) be closed. For \(X\in G\):
+(i) \(\mathbb E[X\mid\sigma(G')] = \mathrm{proj}_{G'}(X)\), and \(X - \mathrm{proj}_{G'}X\) is independent of \(\sigma(G')\);
+(ii) the conditional law of \(X\) given \(\sigma(G')\) is \(\mathcal N\big(\mathrm{proj}_{G'}X,\ \sigma^2\big)\) with \(\sigma^2 = \mathbb E[(X-\mathrm{proj}_{G'}X)^2]\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+This is the cornerstone of Chapter 1. Inside a Gaussian space, **independence**, a probabilistic notion, is the same as **orthogonality**, a covariance computation. Conditional expectation, normally a projection onto the huge space \(L^2(\sigma(G'))\), becomes a projection onto the small space \(G'\) itself, i.e. a linear regression. Every independence statement about Brownian motion in the course (independent increments, the Markov property, \(B_{t+s}-B_s\perp\mathcal F_s\)) is proved by this route: check that some covariances vanish.
+DEEP:
+**Prop 7, the direction orthogonal ⇒ independent.** Take \(X_{i_1}\in G_{i_1},\dots,X_{i_n}\in G_{i_n}\) from distinct spaces. Any combination \(\sum\lambda_kX_{i_k}\) lies in \(G\), so it is centred Gaussian, and
+\[
+\mathbb E\big[e^{i\sum\lambda_kX_{i_k}}\big] = e^{-\frac12\sum_{k,k'}\lambda_k\lambda_{k'}\mathbb E[X_{i_k}X_{i_{k'}}]} = e^{-\frac12\sum_k\lambda_k^2\mathbb E[X_{i_k}^2]} = \prod_k\mathbb E\big[e^{i\lambda_kX_{i_k}}\big],
+\]
+because the cross terms vanish by orthogonality. A characteristic function that factorises means independence. The converse direction is trivial: independent and centred gives \(\mathbb E[X_iX_j]=0\).
+
+*The hypothesis that matters:* all the \(G_i\) sit in **one common** Gaussian space. Two variables that are each Gaussian and uncorrelated need not be independent: take \(X\) and \(\varepsilon X\) with \(\varepsilon=\pm1\) an independent sign.
+
+**Cor 8.** Set \(Y = X - \mathrm{proj}_{G'}X\). It lies in \(G\) and is orthogonal to \(G'\), so by Prop 7 it is independent of \(\sigma(G')\). Then \(\mathbb E[X\mid\sigma(G')] = \mathrm{proj}_{G'}X + \mathbb E[Y] = \mathrm{proj}_{G'}X\). For (ii), write \(\varphi(X) = \varphi(\mathrm{proj}_{G'}X + Y)\), where the first term is \(\sigma(G')\)-measurable and \(Y\sim\mathcal N(0,\sigma^2)\) is independent of \(\sigma(G')\). The freezing lemma gives \(\mathbb E[\varphi(X)\mid\sigma(G')] = \int\varphi(\mathrm{proj}_{G'}X + y)\,\mathcal N(0,\sigma^2)(dy)\).
+
+**Used next:** the simple Markov property (Ch2 Prop 1) and the martingale properties of \(B\), \(B^2-t\), \(e^{\theta B-\theta^2t/2}\) (Ch3 Ex 18).
+EXAMPLE:
+\(G = \mathrm{vect}\{B_s, B_t\}\) with \(s<t\), and \(G' = \mathrm{vect}\{B_t\}\). Then \(\mathrm{proj}_{G'}B_s = \frac{\mathbb E[B_sB_t]}{\mathbb E[B_t^2]}B_t = \frac st B_t\). So \(\mathbb E[B_s\mid B_t] = \frac stB_t\), and the conditional law of \(B_s\) given \(B_t\) is \(\mathcal N\big(\frac stB_t,\ s - \frac{s^2}{t}\big)\). This is the Brownian bridge.
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch1 Thm 10, Def 12, Notation 13 — Construction of BM as an isometry; the Wiener integral
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Thm 10.** For every separable Hilbert space \(H\) there is a probability space carrying centred Gaussian variables \((X(h))_{h\in H}\), linear in \(h\), with \(\mathbb E[X(h)X(k)] = \langle h,k\rangle_H\). So \(X:H\to L^2(\Omega)\) is a linear isometry, and its image is a Gaussian space.
+
+**Def 12.** With \(H = L^2(\mathbb R_+, dt)\), the process \(B_t := X(\mathbf 1_{[0,t]})\) is a **Brownian motion**. Then
+\[
+\mathbb E[B_sB_t] = \int\mathbf 1_{[0,s]}\mathbf 1_{[0,t]}\,dx = s\wedge t,
+\]
+and for \(t_1<\dots<t_n\) the increments \(B_{t_1}, B_{t_2}-B_{t_1},\dots,B_{t_n}-B_{t_{n-1}}\) are independent with \(B_{t_i}-B_{t_{i-1}}\sim\mathcal N(0,t_i-t_{i-1})\).
+
+**Notation 13 (Wiener integral).** For \(f\in L^2(\mathbb R_+)\), \(\int_0^\infty f(t)\,dB_t := X(f) \sim \mathcal N\big(0,\int f^2\big)\). For \(f\) continuous it is the \(L^2\) limit of the Riemann sums \(\sum f(t_{i-1})(B_{t_i}-B_{t_{i-1}})\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+Hoffmann does not build BM path by path. He builds a **linear isometry** from deterministic functions to random variables and reads BM off the indicators \(\mathbf 1_{[0,t]}\). Independent increments follow at once: the increments are the images of indicators of disjoint intervals, which are orthogonal in \(L^2(dt)\), so Prop 7 makes them independent. The same isometry gives the **Wiener integral** \(\int f\,dB\) for deterministic \(f\). This is the first version of the stochastic integral, and it already has the isometry \(\mathbb E[(\int f\,dB)^2] = \int f^2\,dt\) that Itô's integral will extend to random integrands.
+DEEP:
+**Construction.** Take a Hilbert basis \((e_i)\) of \(H\) and i.i.d. \(\xi_i\sim\mathcal N(0,1)\), and set \(X(h) = \sum_i\langle h,e_i\rangle\xi_i\). The series converges in \(L^2(\Omega)\) because its partial sums are Cauchy: \(\mathbb E\big[(\sum_{i=n}^m\langle h,e_i\rangle\xi_i)^2\big] = \sum_{i=n}^m\langle h,e_i\rangle^2\), which is the tail of \(\sum_i\langle h,e_i\rangle^2 = |h|^2\). Each partial sum is centred Gaussian, so the \(L^2\) limit is too (Prop 2). Finally \(\mathbb E[X(h)X(k)] = \sum_i\langle h,e_i\rangle\langle k,e_i\rangle = \langle h,k\rangle\) by Parseval.
+
+**Brownian motion.** \(\mathbb E[X(A)X(C)] = \langle\mathbf 1_A,\mathbf 1_C\rangle = |A\cap C|\) gives \(s\wedge t\). By linearity \(B_{t_2}-B_{t_1} = X(\mathbf 1_{(t_1,t_2]})\), and indicators of disjoint intervals are orthogonal, which gives independence.
+
+**Why "Wiener integral" and not a pathwise integral.** For a general \(f\in L^2\), \(\int f\,dB_s(\omega)\) is **not** a Lebesgue–Stieltjes integral: \(s\mapsto B_s(\omega)\) has infinite variation (Ch2 Cor 13), so it defines no signed measure. The integral exists only as an \(L^2(\Omega)\) object, characterised by \(X(f)\sim\mathcal N(0,\int f^2)\). This is the reason a stochastic integration theory is needed, and Ch. 4 starts building it.
+
+**Exercise from the notes.** For \(f\in C^1\), integration by parts gives \(\int_0^tf(s)\,dB_s = f(t)B_t - \int_0^tf'(s)B_s\,ds\). The right-hand side is a pathwise formula.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch1 Prop 14 — The invariances of Brownian motion
+IMPORTANCE: half imp
+HIGHLIGHT: 0
+STATEMENT:
+Let \(B\) be a BM and \(\mathcal F_t = \sigma(B_s, s\le t)\). Then each of the following is again a Brownian motion:
+(i) \((B_{t+s}-B_s)_{t\ge0}\) for fixed \(s\), and it is independent of \(\mathcal F_s\);
+(ii) \((-B_t)\);
+(iii) \((cB_{t/c^2})\) for \(c>0\) (**scaling**);
+(iv) \((tB_{1/t})\), with value \(0\) at \(t=0\) (**time inversion**);
+(v) \((B_1-B_{1-t})_{t\le1}\) (**time reversal**, on \([0,1]\)).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+These symmetries are used constantly to reduce a statement to an easier one. Scaling turns a statement at small times into one at time 1. Time inversion turns behaviour at \(t\to\infty\) into behaviour at \(t\to0\). Symmetry turns a lim sup into a lim inf. All of them are checked the same way: the new process is centred Gaussian with covariance \(s\wedge t\) (and is continuous).
+DEEP:
+**Method.** A centred Gaussian process with covariance \(s\wedge t\) and continuous paths is a BM. So each item is one covariance computation.
+
+- (iii) \(\mathbb E[cB_{s/c^2}\,cB_{t/c^2}] = c^2\big(\tfrac{s}{c^2}\wedge\tfrac{t}{c^2}\big) = s\wedge t\).
+- (iv) For \(s\le t\): \(\mathbb E[sB_{1/s}\,tB_{1/t}] = st\big(\tfrac1s\wedge\tfrac1t\big) = st\cdot\tfrac1t = s\). The only delicate point is continuity at 0, i.e. \(tB_{1/t}\to0\). That is the law of large numbers \(B_u/u\to0\) as \(u\to\infty\).
+- (v) \(\mathbb E[(B_1-B_{1-s})(B_1-B_{1-t})] = 1 - (1-t) - (1-s) + (1-t) = s\) for \(s\le t\).
+- (i) is proved in Ch2 Prop 1: \(\mathbb E[(B_{s+t}-B_s)B_u] = 0\) for \(u\le s\), and Prop 7 turns this into independence.
+
+**Used next:** scaling and time inversion in Blumenthal's application (Ch2 Thm 5), scaling of \(\tau_a\) (Ch2 Prop 10).
+
+===BLOCK===
+KIND: definition
+TITLE: Ch1 Def 15–16, Prop 17 — Modification vs indistinguishable
+HIGHLIGHT: 0
+STATEMENT:
+\(\widetilde X\) is a **modification** of \(X\) if \(\mathbb P(\widetilde X_t = X_t) = 1\) **for every** \(t\). \(\widetilde X\) is **indistinguishable** from \(X\) if \(\mathbb P(\widetilde X_t = X_t\ \forall t) = 1\).
+
+Indistinguishable ⇒ modification, but not conversely: \(X\equiv0\) and \(\widetilde X_t = \mathbf 1_{t=S}\) with \(S\sim\mathcal U[0,1]\) are modifications of each other, yet their paths differ for every \(\omega\).
+
+**Prop 17.** If \(X\) and \(\widetilde X\) both have a.s. continuous paths (or both are càdlàg), then modification ⇔ indistinguishable.
+PROOF:
+A modification agrees a.s. simultaneously on the countable set \(T\cap\mathbb Q\) (a countable union of null sets is null). Two continuous functions that agree on a dense set agree everywhere. For càdlàg paths, approximate from the right by rationals. \(\square\)
+IMPORTANCE: half imp
+REFRESH: (none)
+EXPLANATION:
+A modification controls each fixed time separately, and the exceptional null set may depend on \(t\). With uncountably many \(t\), those null sets can add up to everything. For continuous processes the problem disappears, because a continuous path is determined by its values at rational times. This is why "the" continuous version of BM is well defined, and why later uniqueness statements (the bracket \(\langle M\rangle\), the semimartingale decomposition) are stated "up to indistinguishability".
+DEEP:
+**Why the distinction exists.** \(\{\widetilde X_t = X_t\ \forall t\}\) is an uncountable intersection of events. It need not be measurable, and its probability is not controlled by the probabilities of the individual events. In the example, \(\{\widetilde X_t\ne X_t\} = \{S = t\}\) has probability 0 for each \(t\), but the union over \(t\in[0,1]\) is all of \(\Omega\).
+
+**Why continuity fixes it.** On the event \(\bigcap_{q\in\mathbb Q\cap T}\{X_q = \widetilde X_q\}\), which has probability 1, both paths are continuous and agree on a dense set, so they agree everywhere.
+
+**Where it is used.** In Kolmogorov's theorem (any two continuous modifications are indistinguishable, so the continuous version is unique). In the uniqueness parts of Ch4 Thm 18 and Thm 20. In Ch4 Cor 27(ii): \(M_t=0\) a.s. for each \(t\), plus continuity, gives \(M\equiv0\).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch1 Thm 18, Cor 19 — Kolmogorov's continuity criterion; Brownian paths are (½−δ)-Hölder
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Thm 18.** Let \((X_t)_{t\in I}\), \(I\subset\mathbb R\) bounded, take values in a complete metric space \((E,d)\). Suppose that for some \(q,\varepsilon,C>0\),
+\[
+\mathbb E\big[d(X_s,X_t)^q\big]\le C|t-s|^{1+\varepsilon}\qquad\forall s,t\in I.
+\]
+Then \(X\) has a modification \(\widetilde X\) that is \(\alpha\)-Hölder for every \(\alpha\in(0,\varepsilon/q)\): \(d(\widetilde X_s,\widetilde X_t)\le C_\alpha(\omega)|t-s|^\alpha\), with \(\mathbb E[C_\alpha^p]<\infty\).
+
+**Cor 19.** BM has a continuous modification, locally Hölder of every order \(\alpha<\frac12\). From now on "Brownian motion" means this continuous version.
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+The construction of Thm 10 gives the random variables \(B_t\) but says nothing about paths. Kolmogorov's criterion turns a **moment bound on increments** into **continuity of paths**. For BM, \(\mathbb E|B_t-B_s|^q = c_q|t-s|^{q/2}\), so the hypothesis holds with \(1+\varepsilon = q/2\) for every \(q>2\). This gives Hölder exponents \(\frac{q/2-1}{q} = \frac12-\frac1q\), which approach \(\frac12\) as \(q\to\infty\). The strict \(\varepsilon>0\) is essential: the Poisson process satisfies the bound with \(\varepsilon=0\) and jumps.
+DEEP:
+**Goal:** control \(X\) on the dyadics \(D\) of \([0,1]\), then extend by continuity.
+
+**Step 1 (dyadic increments).** Let \(K_\alpha = \sup_n\max_i 2^{n\alpha}d\big(X_{(i-1)2^{-n}},X_{i2^{-n}}\big)\), the worst Hölder ratio between neighbouring dyadics. Bound the sup by the sum and apply the hypothesis to each of the \(2^n\) pairs at level \(n\):
+\[
+\mathbb E[K_\alpha^p]\le\sum_n2^n\cdot2^{n\alpha p}\,C\,2^{-n(1+\varepsilon)} = C\sum_n2^{n(\alpha p-\varepsilon)}<\infty\quad\text{if }\alpha p<\varepsilon
+\]
+(take \(p = q\)). So \(K_\alpha<\infty\) a.s.
+
+**Step 2 (all pairs of dyadics).** A chaining argument. For \(s<t\) in \(D\) with \(2^{-(n+1)}<t-s\le2^{-n}\), walk from \(s\) to \(t\) through dyadics, using at most one step at each level \(\ge n\). The triangle inequality and a geometric series give \(d(X_s,X_t)\le\frac{2^{1+\alpha}}{1-2^{-\alpha}}K_\alpha|t-s|^\alpha\).
+
+**Step 3 (extension).** On \(\{K_\alpha<\infty\}\), \(X|_D\) is uniformly continuous, so it extends to a continuous \(\widetilde X\) on \([0,1]\) (here completeness of \(E\) is used). It is a modification: \(X_s\to X_t\) in probability as \(s\to t\), by the moment bound, and \(X_s\to\widetilde X_t\) a.s., so \(\widetilde X_t = X_t\) a.s.
+
+**What is sharp.** BM is **not** \(\frac12\)-Hölder (Ch2, Blumenthal application), so the open range \(\alpha<\frac12\) is optimal.
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch1 Def 20, Thm 21 — The Wiener measure and the canonical space
+IMPORTANCE: half imp
+HIGHLIGHT: 0
+STATEMENT:
+On \(\mathcal C(\mathbb R_+,\mathbb R)\) put \(\mathfrak C = \sigma(X_t, t\ge0)\), where \(X_t(\omega) = \omega(t)\) are the coordinate maps. (This equals the Borel \(\sigma\)-field of uniform convergence on compacts.) For a continuous BM \(B\), the path map \(\psi:\omega\mapsto(t\mapsto B_t(\omega))\) is measurable, and the **Wiener measure** is \(\mathbb W = \psi_\#\mathbb P\). Under \(\mathbb W\) the canonical process \(X\) is a BM.
+
+**Thm 21.** Two continuous processes \(Z\), \(\widetilde Z\) have the same law on \((\mathcal C,\mathfrak C)\) if and only if they have the same finite-dimensional distributions. In particular \(\mathbb W\) does not depend on which BM was used to build it.
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+This block makes "the law of Brownian motion" a single probability measure on path space. The cylinder sets \(\{(\omega(t_1),\dots,\omega(t_n))\in A\}\) form a \(\pi\)-system that generates \(\mathfrak C\), and two measures that agree on a generating \(\pi\)-system are equal. So the law of a continuous process is fixed by its finite-dimensional marginals, which for BM are the Gaussian densities of the increments. Chapter 2 uses \(\mathbb W_x\), the law of \(x + B\), to state the Markov property, and Chapter 3 §7 works on this canonical space.
+DEEP:
+**Finite-dimensional law of BM.** By independence of increments,
+\[
+\mathbb W(X_{t_1}\in A_1,\dots,X_{t_n}\in A_n) = \int_{A_1\times\dots\times A_n}\prod_{i=1}^n\frac{e^{-(x_i-x_{i-1})^2/(2(t_i-t_{i-1}))}}{\sqrt{2\pi(t_i-t_{i-1})}}\,dx_1\cdots dx_n,\quad x_0=0.
+\]
+**Proof of Thm 21.** The \(\pi\)–\(\lambda\) (Dynkin) theorem applied to the cylinder sets. Intersecting two cylinders gives a cylinder over the union of their time sets, so they form a \(\pi\)-system, and by definition they generate \(\mathfrak C\).
+
+**Measurability of \(\psi\).** \(\{A\in\mathfrak C:\psi^{-1}(A)\in\mathcal F\}\) is a \(\sigma\)-field that contains the generators \(X_t^{-1}(\Gamma)\), because \(\psi^{-1}(X_t^{-1}(\Gamma)) = \{B_t\in\Gamma\}\).
+
+===NOTE===
+TITLE: Part 2 — Chapter 2: Brownian motion as a Markov process (≈35 min)
+CONTENT:
+Chapter 2 is about the future of BM given its past. **Simple Markov:** after a fixed time \(s\), \(B_{s+\cdot}-B_s\) is a fresh BM independent of the past. **Strong Markov:** the same holds after a stopping time \(\tau\). From these follow the semigroup \(P_t\) and the heat equation (generator \(\frac12f''\)), Blumenthal's 0–1 law (the germ field \(\mathcal F_{0+}\) is trivial), the reflection principle (the law of the maximum), and finally the **quadratic variation** \(\sum(\Delta B)^2\to t\). The last result is the bridge to Chapter 4.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch2 Prop 1 — Simple Markov property
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+For \(s\ge0\), \(\widetilde B_t = B_{t+s}-B_s\) is a Brownian motion independent of \(\mathcal F_s = \sigma(B_u,u\le s)\). Equivalently, for bounded measurable \(F\) on path space,
+\[
+\mathbb E\big[F(B_{s+u},u\ge0)\mid\mathcal F_s\big] = \mathbb E_{\mathbb W_{B_s}}\big[F(X_u,u\ge0)\big],
+\]
+where \(\mathbb W_x = (\tau_x)_\#\mathbb W\) is the law of \(x+B\) (BM started at \(x\)). We write \(\mathbb E_x\) for \(\mathbb E_{\mathbb W_x}\).
+PROOF:
+\(\widetilde B\) is centred Gaussian with continuous paths, \(\widetilde B_0 = 0\) and \(\mathbb E[\widetilde B_t\widetilde B_{t'}] = t\wedge t'\), so it is a BM. For \(u\le s\), \(\mathbb E[(B_{s+t}-B_s)B_u] = u - u = 0\). All these variables lie in the Gaussian space of \(B\), so Prop 7 gives \((\widetilde B_{t_1},\dots,\widetilde B_{t_n})\perp(B_{s_1},\dots,B_{s_m})\). A monotone class argument extends this to \(\sigma\)-fields. \(\square\)
+REFRESH: (none)
+EXPLANATION:
+At a fixed time, BM forgets how it got there: the conditional law of the future given the past depends only on the present position \(B_s\), and it is the law of a BM started from \(B_s\). The proof is a covariance computation followed by Prop 7. In practice you use the formula \(\mathbb E[f(B_t)\mid\mathcal F_s] = P_{t-s}f(B_s)\), with the semigroup of the next block.
+DEEP:
+**How to use it, in one line.** \(\mathbb E[f(B_t)\mid\mathcal F_s] = \mathbb E[f(B_s + (B_t-B_s))\mid\mathcal F_s] = \varphi(B_s)\) with \(\varphi(x) = \mathbb E[f(x+B_{t-s})]\). Here \(B_s\) is \(\mathcal F_s\)-measurable and \(B_t - B_s\) is independent of \(\mathcal F_s\) with law \(\mathcal N(0,t-s)\), so the freezing lemma applies.
+
+**Where the Gaussian structure matters.** Independence comes from zero covariance, which is only enough because all the variables live in one Gaussian space.
+
+**Used next:** the semigroup and Chapman–Kolmogorov (Ch2 Lemma 2), Blumenthal (Prop 4), the strong Markov property at discrete stopping times (Thm 8), and the martingale examples of Ch3.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch2 Lemma 2, Prop 3 — The heat semigroup: Feller, generator ½f'', heat equation
+IMPORTANCE: half imp
+HIGHLIGHT: 0
+STATEMENT:
+Let \(P_tf(x) = \mathbb E_x[f(X_t)] = \mathbb E[f(x+B_t)] = \int p_t(x,dy)f(y)\), where \(p_t(x,dy) = \frac{1}{\sqrt{2\pi t}}e^{-(y-x)^2/(2t)}dy\). Then:
+- **Chapman–Kolmogorov:** \(p_{t+s}(x,dy) = \int p_s(x,dz)p_t(z,dy)\), i.e. \(P_{t+s} = P_sP_t\);
+- \(\mathbb E_x[f_1(X_{t_1})\cdots f_n(X_{t_n})] = \int P_{t_1}(x,dy_1)f_1(y_1)\int P_{t_2-t_1}(y_1,dy_2)f_2(y_2)\cdots\);
+- **Feller:** \(f\in C_0\Rightarrow P_tf\in C_0\), \(\|P_tf\|_\infty\le\|f\|_\infty\), and \(\|P_tf-f\|_\infty\to0\) as \(t\to0\);
+- **Generator:** for \(f\in C^2_c\), \(\frac{P_tf(x)-f(x)}{t}\to\frac12f''(x)\);
+- **Heat equation:** for \(f\in C_b\), \(u(t,x) = P_tf(x)\) is \(C^\infty\) on \((0,\infty)\times\mathbb R\), \(u(0,\cdot) = f\), and \(\partial_tu = \frac12\partial_x^2u\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+The Markov property turns every finite-dimensional expectation into nested integrals against the Gaussian kernel \(p_t\). The semigroup identity \(P_{t+s} = P_sP_t\) says that moving for time \(s+t\) is the same as moving for \(s\) and then for \(t\). The generator \(\frac12f''\) is what Itô's formula will turn into a statement about paths: \(f(B_t)-\int_0^t\frac12f''(B_s)\,ds\) is a martingale. Here it appears as a derivative of \(P_t\) at \(t = 0\).
+DEEP:
+**Chapman–Kolmogorov.** \(P_{t+s}f(x) = \mathbb E_x[f(X_s+(X_{t+s}-X_s))] = \mathbb E_x[\mathbb E_{X_s}[f(X_t)]] = P_s(P_tf)(x)\), by the Markov property at time \(s\).
+
+**Generator (the computation to know).** Taylor with Lagrange remainder: \(|f(x+z)-f(x)-zf'(x)|\le\frac K2z^2\) with \(K = \|f''\|_\infty\). Since \(\mathbb E[B_t]=0\) and \(B_t\overset d=\sqrt tB_1\),
+\[
+\frac{P_tf(x)-f(x)}t = \mathbb E\Big[\frac{f(x+\sqrt tB_1)-f(x)-f'(x)\sqrt tB_1}{t}\Big].
+\]
+The integrand tends to \(\frac12f''(x)B_1^2\) and is dominated by \(\frac K2B_1^2\in L^1\). Dominated convergence gives the limit \(\frac12f''(x)\mathbb E[B_1^2] = \frac12f''(x)\). The scale \(\sqrt t\) is what produces the second derivative: the first-order term has mean zero and the second-order term is of size \(t\).
+
+**Heat equation.** Differentiate under the integral in \(u(t,x) = \int f(y)p_t(x,dy)\). Both \(\partial_t\) and \(\frac12\partial_x^2\) of the Gaussian kernel equal \(\frac{1}{\sqrt{2\pi t}}\big(-\frac1{2t}+\frac{(y-x)^2}{2t^2}\big)e^{-(y-x)^2/2t}\).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch2 Prop 4, Thm 5 — Blumenthal's 0–1 law, and the oscillation of BM at 0
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Prop 4.** For \(s\ge0\) let \(\mathcal F_{s+} = \bigcap_{u>s}\mathcal F_u\). Then \((B_{t+s}-B_s)_{t\ge0}\) is independent of \(\mathcal F_{s+}\).
+
+**Thm 5 (Blumenthal).** \(\mathcal F_{0+}\) is trivial: \(\mathbb P(A)\in\{0,1\}\) for every \(A\in\mathcal F_{0+}\).
+
+**Application.** Almost surely,
+\[
+\limsup_{t\to0}\frac{B_t}{\sqrt t} = +\infty,\quad\liminf_{t\to0}\frac{B_t}{\sqrt t} = -\infty,\quad\text{and the same as }t\to\infty.
+\]
+Consequences: a.s. \(B\) is not \(\frac12\)-Hölder; \(B\) takes both signs in every interval \((0,\varepsilon)\); \(\tau_a = \inf\{t: B_t = a\}<\infty\) for every \(a\); \(\{t: B_t = 0\}\) is unbounded.
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+\(\mathcal F_{0+}\) contains the events that are decided by "an infinitesimal look" at the path just after time 0. Blumenthal says that each such event either almost surely happens or almost surely does not. Combined with scaling, this gives the wild oscillation of BM near 0: it crosses zero infinitely often immediately after starting. This is also why \(\mathcal F_{t+}\) and \(\mathcal F_t\) differ only by null sets for BM, which in Ch. 3 justifies working under the usual conditions.
+DEEP:
+**Prop 4.** For \(A\in\mathcal F_{s+}\subset\mathcal F_{s+\varepsilon}\), the simple Markov property at \(s+\varepsilon\) gives \(\mathbb E[\mathbf 1_AF(B_{t_i+s+\varepsilon}-B_{s+\varepsilon})] = \mathbb P(A)\mathbb E[F(B_{t_i})]\) for continuous bounded \(F\). Let \(\varepsilon\downarrow0\): continuity of paths and dominated convergence give the same identity at \(s\).
+
+**Thm 5.** With \(s=0\): \(\mathcal F_{0+}\) is independent of \(\sigma(B_t,t\ge0)\), which contains \(\mathcal F_{0+}\). So \(\mathcal F_{0+}\) is independent of itself, \(\mathbb P(A) = \mathbb P(A)^2\), and \(\mathbb P(A) \in\{0,1\}\).
+
+**Application.** Let \(A_n = \{\sqrt nB_{1/n}>k\}\). Then \(\limsup_nA_n = \bigcap_{N}\bigcup_{\ell\ge N}A_\ell\in\mathcal F_{1/N}\) for every \(N\), hence it lies in \(\mathcal F_{0+}\). By scaling \(\mathbb P(A_n) = \mathbb P(B_1>k)>0\), so by Fatou \(\mathbb P(\limsup A_n)\ge\mathbb P(B_1>k)>0\), and the 0–1 law makes it 1. As \(k\) is arbitrary, \(\limsup B_t/\sqrt t = +\infty\). Symmetry \(B\to-B\) gives the lim inf, and time inversion gives \(t\to\infty\).
+
+*Where continuity matters:* in the limit \(\varepsilon\to0\) in Prop 4.
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch2 Def 6, Thm 8 — Stopping times and the strong Markov property
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+\(\tau:\Omega\to[0,\infty]\) is a **stopping time** if \(\{\tau\le t\}\in\mathcal F_t\) for all \(t\). Its \(\sigma\)-field is \(\mathcal F_\tau = \{A\in\mathcal F_\infty: A\cap\{\tau\le t\}\in\mathcal F_t\ \forall t\}\) ("what is known at time \(\tau\)"). Examples: constants; \(\tau_a = \inf\{t>0: B_t = a\}\), because \(\{\tau_a\le t\} = \{\sup_{s\in[0,t]\cap\mathbb Q}B_s\ge a\}\) for \(a\ge0\). Non-example: \(\sup\{s\le1: B_s = 0\}\), which looks into the future.
+
+**Thm 8 (strong Markov).** On \(\{\tau<\infty\}\), \(\widetilde B_t = B_{\tau+t}-B_\tau\) is a Brownian motion independent of \(\mathcal F_\tau\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+Brownian motion restarts afresh not only at fixed times but at any random time that does not look into the future. This is what makes hitting times usable: after BM first reaches \(a\), what follows is a new BM independent of everything before. The reflection principle, the law of \(\tau_a\), and the fact that \(\tau_a = \sigma_a\) a.s. (Ch3 Ex 3) all depend on it. The proof approximates \(\tau\) from above by stopping times with countably many values and applies the simple Markov property at each value.
+DEEP:
+**Goal:** \(\mathbb E[\mathbf 1_{A\cap\{\tau<\infty\}}F(\widetilde B_{t_1},\dots,\widetilde B_{t_n})] = \mathbb P(A\cap\{\tau<\infty\})\,\mathbb E[F(B_{t_1},\dots,B_{t_n})]\) for \(A\in\mathcal F_\tau\) and continuous bounded \(F\).
+
+**Step 1 (discretise).** \(\tau_m = \lceil2^m\tau\rceil/2^m\) takes values in \(2^{-m}\mathbb N\) and \(\tau_m\downarrow\tau\). On \(\{\tau_m = k2^{-m}\}\) the increment after \(\tau_m\) is the increment after the **fixed** time \(k2^{-m}\).
+
+**Step 2 (simple Markov on each piece).** \(A\cap\{(k-1)2^{-m}<\tau\le k2^{-m}\}\in\mathcal F_{k2^{-m}}\), because \(A\in\mathcal F_\tau\). So
+\[
+\mathbb E\big[\mathbf 1_{A\cap\{\tau_m = k2^{-m}\}}F(B_{k2^{-m}+t_i}-B_{k2^{-m}})\big] = \mathbb P(A\cap\{\tau_m = k2^{-m}\})\,\mathbb E[F(B_{t_i})].
+\]
+Sum over \(k\).
+
+**Step 3 (limit).** \(B_{\tau_m+t}-B_{\tau_m}\to B_{\tau+t}-B_\tau\) by continuity of paths. \(F\) is continuous and bounded, so dominated convergence finishes the proof.
+
+*Where the stopping time property matters:* in Step 2, to know that \(A\cap\{\tau_m = k2^{-m}\}\) is in the past of \(k2^{-m}\). For \(\tau = \sup\{s\le1: B_s=0\}\) the conclusion fails: \(B_{\tau+t}-B_\tau\) never returns to 0 on \((0,1-\tau)\).
+
+**Prop 10.** \((\tau_a)_{a\ge0}\) has independent stationary increments (\(\tau_b-\tau_a\overset d=\tau_{b-a}\), independent of \(\mathcal F_{\tau_a}\)) and scaling \(c^{-2}\tau_{ca}\overset d=\tau_a\). It is a stable subordinator of index \(\frac12\).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch2 Thm 11 — Reflection principle; the law of the maximum and of τ_a
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+Let \(S_t = \sup_{s\le t}B_s\). For \(a\ge0\) and \(b\le a\),
+\[
+\mathbb P(S_t\ge a,\ B_t\le b) = \mathbb P(B_t\ge2a-b).
+\]
+Hence \(\mathbb P(S_t\ge a) = 2\mathbb P(B_t\ge a) = \mathbb P(|B_t|\ge a)\), i.e. \(S_t\overset d=|B_t|\) for fixed \(t\) (but not as processes). Moreover \(\tau_a\overset d=a^2/B_1^2\), with density \(f_{\tau_a}(t) = \frac{a}{\sqrt{2\pi t^3}}e^{-a^2/(2t)}\mathbf 1_{t>0}\), and \(\mathbb E[\tau_a] = \infty\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+Every path that reaches \(a\) before \(t\) and ends below \(b\) corresponds, by flipping the part after \(\tau_a\), to a path that ends above \(2a-b\). The strong Markov property makes this flip preserve probabilities, because the post-\(\tau_a\) BM is symmetric and independent of what happened before. The consequence \(S_t\overset d=|B_t|\) gives explicit laws for the maximum and the hitting time. The fact \(\mathbb E\tau_a=\infty\) returns in Ch3: it is why \(B\) is not a closed martingale.
+DEEP:
+**Proof.** \(\{S_t\ge a\} = \{\tau_a\le t\}\). On that event, \(B_t - a = \widetilde B_{t-\tau_a}\), where \(\widetilde B = B_{\tau_a+\cdot}-B_{\tau_a}\) is a BM independent of \(\mathcal F_{\tau_a}\) (strong Markov). Since \(-\widetilde B\overset d=\widetilde B\) and \(\tau_a\) is independent of \(\widetilde B\), \((\tau_a,\widetilde B)\overset d=(\tau_a,-\widetilde B)\). So
+\[
+\mathbb P(\tau_a\le t,\ \widetilde B_{t-\tau_a}\le b-a) = \mathbb P(\tau_a\le t,\ -\widetilde B_{t-\tau_a}\le b-a) = \mathbb P(\tau_a\le t,\ B_t\ge2a-b) = \mathbb P(B_t\ge2a-b),
+\]
+because \(B_t\ge2a-b\ge a\) already forces \(\tau_a\le t\).
+
+**The maximum.** \(\mathbb P(S_t\ge a) = \mathbb P(S_t\ge a, B_t\ge a) + \mathbb P(S_t\ge a, B_t<a) = \mathbb P(B_t\ge a)+\mathbb P(B_t\ge a)\).
+
+**The hitting time.** \(\mathbb P(\tau_a\le t) = \mathbb P(\sqrt t|B_1|\ge a) = \mathbb P(a^2/B_1^2\le t)\). Differentiating gives the density. Since \(f_{\tau_a}(t)\sim a/\sqrt{2\pi}\,t^{-3/2}\), we get \(\mathbb E\tau_a = \int tf_{\tau_a}(t)\,dt = \infty\), because \(t^{-1/2}\) is not integrable at \(\infty\).
+
+**Not equal as processes:** \(S\) is non-decreasing, while \(\mathbb P(|B_1|<|B_2|)<1\).
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch2 Prop 12, Cor 13 — Quadratic variation of BM is t; infinite variation
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Prop 12.** For subdivisions \(\Delta_n = (0=t_0^n<\dots<t_{k_n}^n = t)\) of \([0,t]\) with mesh \(|\Delta_n|\to0\),
+\[
+\sum_{i=1}^{k_n}\big(B_{t_i^n}-B_{t_{i-1}^n}\big)^2\xrightarrow[n\to\infty]{L^2}t,
+\]
+and almost surely along the dyadic subdivisions \(t_i^n = i2^{-n}t\).
+
+**Cor 13.** Almost surely, for every \(0\le a<b\), \(B\) has infinite variation on \([a,b]\): \(\sup\sum_i|B_{t_i}-B_{t_{i-1}}| = \infty\).
+PROOF:
+Let \(Y_i = (\Delta_iB)^2-\Delta_it\). These are independent and centred, with \(\mathrm{Var}(Y_i) = 2(\Delta_it)^2\) because \(\mathbb E[N^4] = 3\). So \(\mathbb E[(\sum_iY_i)^2] = 2\sum_i(\Delta_it)^2\le2t|\Delta_n|\to0\). In the dyadic case the bound is \(2t^22^{-n}\). Markov's inequality gives \(\mathbb P(|\sum Y_i|>\frac1n)\le n^2t^22^{-n}\), which is summable, and Borel–Cantelli gives a.s. convergence.
+
+Cor 13: \(\sum(\Delta B)^2\le\max_i|\Delta_iB|\cdot\sum_i|\Delta_iB|\). The left side tends to \(t>0\) and \(\max|\Delta_iB|\to0\) by uniform continuity, so the total variation cannot be finite. Do this on rational intervals and use monotonicity. \(\square\)
+REFRESH: (none)
+EXPLANATION:
+This is the most important fact about Brownian paths for stochastic calculus. Squared increments do not vanish in the limit. They add up to exactly \(t\): \((dB_t)^2 = dt\). Consequently the paths have infinite variation, so \(\int H\,dB\) cannot be defined as a Stieltjes integral, and a Taylor expansion of \(f(B_t)\) keeps a second-order term \(\frac12f''(B)\,dt\). That term is Itô's correction. Chapter 4 generalises this from \(B\) to every continuous local martingale: \(\sum(\Delta M)^2\to\langle M\rangle_t\).
+DEEP:
+**The variance computation is the whole proof.** Each \((\Delta_iB)^2\) has mean \(\Delta_it\), so the sum has mean \(t\). Its variance is a sum of independent variances \(2(\Delta_it)^2\), and \(\sum_i(\Delta_it)^2\le|\Delta_n|\sum_i\Delta_it = |\Delta_n|t\). So the fluctuations around \(t\) vanish when the mesh does. Compare with a \(C^1\) function \(f\): \(\sum(\Delta f)^2\le\|f'\|^2_\infty|\Delta_n|t\to0\). Brownian increments are of size \(\sqrt{\Delta t}\), not \(\Delta t\), so their squares are of size \(\Delta t\) and their sum is of order 1.
+
+**Infinite variation, the key inequality.** If the variation \(V\) were finite, \(\sum(\Delta B)^2\le V\cdot\max|\Delta B|\to0\), contradicting the limit \(t\). Ch4 Thm 18 has exactly the same structure: a continuous local martingale with finite variation is constant.
+
+**Remark.** Convergence in \(L^2\) for every sequence of subdivisions, but a.s. only along subdivisions that shrink fast enough, such as the dyadics. Ch. 4 settles for convergence in probability for general \(M\).
+
+===NOTE===
+TITLE: Part 3 — Chapter 3: Brownian motion as a martingale (≈40 min)
+CONTENT:
+Chapter 3 sets up the general framework that stochastic calculus runs on: filtrations under the **usual conditions**, **progressive measurability** (so that \(X_\tau\) makes sense), and the continuous-time martingale toolkit. The toolkit is Doob's \(L^p\) inequality, **optional stopping**, stopped martingales, and the convergence theorem. Each is proved by applying the discrete-time result on the dyadics \(k2^{-n}\) and letting \(n\to\infty\) using right-continuity. It ends with BM as an \((\mathcal F_t)\)-martingale and Wald's identities, a first example of **localisation**, the technique that Chapter 4 makes systematic.
+
+===BLOCK===
+KIND: definition
+TITLE: Ch3 Def 5–6, Ex 2–3, Rem 4 — F_{t+}, right-continuity, completeness, the usual conditions
+HIGHLIGHT: 1
+STATEMENT:
+\(\mathcal F_{t+} = \bigcap_{s>t}\mathcal F_s\). A filtration is **right-continuous** if \(\mathcal F_{t+} = \mathcal F_t\) for all \(t\), and **complete** if \(\mathcal F_0\) contains all \(\mathbb P\)-null sets. It satisfies the **usual conditions** if it is both. The **natural augmentation** \(\overline{\mathcal F}_t = \mathcal F_{t+}\vee\mathcal N\) always satisfies them. **From now on every filtration satisfies the usual conditions.**
+
+Facts: \(\sigma\) is an \((\mathcal F_{t+})\)-stopping time iff \(\{\sigma<t\}\in\mathcal F_t\) for all \(t\). For BM in its raw filtration, \(T_a = \inf\{t: B_t = a\}\) is a stopping time, while \(\sigma_a = \inf\{t: B_t>a\}\) is only an \((\mathcal F_{t+})\)-stopping time (proof on Wiener space in Ch3 §7), although \(T_a = \sigma_a\) a.s.
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+The raw filtration of a process is too small for the operations we need. The first time BM **exceeds** \(a\) is decided only by looking an instant past \(t\), so it is a stopping time for \(\mathcal F_{t+}\) and not for \(\mathcal F_t\). Adding the infinitesimal future (right-continuity) and all null sets (completeness) removes such problems once and for all. For BM it changes nothing essential: by Blumenthal, BM remains an \((\overline{\mathcal F}_t)\)-BM (Ch3 Prop 29). Completeness is also what lets us modify processes on null sets and keep them adapted, which is used in every "up to indistinguishability" statement of Ch. 4.
+DEEP:
+**The \((\mathcal F_{t+})\) characterisation.** If \(\{\sigma<t\}\in\mathcal F_t\) for all \(t\), then \(\{\sigma\le t\} = \bigcap_{k\ge n}\{\sigma<t+\frac1k\}\in\mathcal F_{t+1/n}\) for every \(n\), so it lies in \(\mathcal F_{t+}\). Conversely \(\{\sigma<t\} = \bigcup_n\{\sigma\le t-\frac1n\}\), and each piece lies in \(\mathcal F_{(t-1/n)+}\subset\mathcal F_t\).
+
+**Why \(\sigma_a\) is an \((\mathcal F_{t+})\)-stopping time.** \(\{\sigma_a<t\} = \{\sup_{s\in[0,t)\cap\mathbb Q}B_s>a\}\in\mathcal F_t\). "Strictly exceeds before \(t\)" is witnessed at some earlier rational time.
+
+**Why \(\sigma_a\) is not an \((\mathcal F_t)\)-stopping time.** Lemma 31: an event of \(\mathcal F_t\) on Wiener space depends only on \(\omega|_{[0,t]}\). Two paths that rise linearly to \(a\) at time \(t\), one continuing up and one going down, agree on \([0,t]\). One has \(\sigma_a = t\) and the other has \(\sigma_a = \infty\). So \(\{\sigma_a\le t\}\notin\mathcal F_t\).
+
+**Why \(T_a = \sigma_a\) a.s.** By strong Markov at \(T_a\), \(B_{T_a+\cdot}-B_{T_a}\) is a BM, and BM is positive at arbitrarily small times (Blumenthal application).
+
+**Example 2** (\(X_t = Z\mathbf 1_{t\ge1}\)): \(\mathcal F_1\) is trivial but \(\mathcal F_{1+} = \sigma(Z)\). The two can be very different.
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch3 Def 7, Rem 8, Prop 12, Thm 13, Ex 14 — Progressive measurability; X_τ is F_τ-measurable; hitting times
+IMPORTANCE: half imp
+HIGHLIGHT: 0
+STATEMENT:
+\(X\) is **progressively measurable** if for every \(t\) the map \((s,\omega)\mapsto X_s(\omega)\) on \([0,t]\times\Omega\) is \(\mathcal B([0,t])\otimes\mathcal F_t\)-measurable. Adapted and càdlàg (or càglàd) implies progressive, and progressive implies measurable and adapted.
+
+**Prop 12.** \(\tau_n = \lceil2^n\tau\rceil/2^n\) are stopping times with \(\tau_n\downarrow\tau\).
+
+**Thm 13.** If \(X\) is progressive and \(\tau\) is a stopping time, then \(X_\tau\mathbf 1_{\tau<\infty}\) is \(\mathcal F_\tau\)-measurable. Also, if \(\sigma\le\tau\) then \(\mathcal F_\sigma\subset\mathcal F_\tau\).
+
+**Ex 14.** For \(X\) continuous and adapted: the hitting time of a **closed** set \(F\), \(\tau_F = \inf\{t: X_t\in F\}\), is a stopping time; the hitting time of an **open** set \(G\) is an \((\mathcal F_{t+})\)-stopping time, hence a stopping time under the usual conditions.
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+Adaptedness alone says nothing about joint measurability in \((s,\omega)\), which is what you need to evaluate a process at a random time or to integrate it in time. Progressive measurability is exactly the condition that makes \(X_{\tau\wedge t}\) an \(\mathcal F_t\)-measurable composition. It is also the class of integrands for \(\int H\,dA\) (Ch4 Prop 11) and, probably, for the stochastic integral \(\int H\,dM\) next. For continuous adapted processes there is nothing to check.
+DEEP:
+**Thm 13, idea.** \(X_{\tau\wedge t} = \Phi(f(\omega))\), where \(f(\omega) = (\tau(\omega)\wedge t,\omega)\) is measurable from \(\mathcal F_t\) to \(\mathcal B([0,t])\otimes\mathcal F_t\) (because \(\tau\) is a stopping time) and \(\Phi(s,\omega) = X_s(\omega)\) is measurable on \([0,t]\times\Omega\) (because \(X\) is progressive). Then \(\{X_\tau\in\Gamma\}\cap\{\tau\le t\} = \{X_{\tau\wedge t}\in\Gamma\}\cap\{\tau\le t\}\in\mathcal F_t\).
+
+**Ex 14, closed sets.** \(\{\tau_F\le t\} = \{\inf_{s\in[0,t]\cap\mathbb Q}d(X_s,F) = 0\}\). Closedness and continuity make the infimum attained, and rationals suffice. **Open sets:** \(\{\tau_G<t\} = \bigcup_{s<t,\ s\in\mathbb Q}\{X_s\in G\}\). Typical stopping times of the course: \(\inf\{t: |M_t|\ge n\}\) (closed set) and \(\inf\{t:|M_t|+\int_0^t|dM|\ge n\}\).
+
+**Prop 12.** For general \(t\), \(\{\tau_n\le t\} = \{\tau\le\lfloor2^nt\rfloor2^{-n}\}\in\mathcal F_t\). This approximation is used in every proof of the chapter.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch3 §4, Prop 15–16 — Discrete martingales: Doob's maximal and Lᵖ inequalities, optional stopping
+IMPORTANCE: half imp
+HIGHLIGHT: 0
+STATEMENT:
+\((M_n)\) is a martingale if \(\mathbb E|M_n|<\infty\) and \(\mathbb E[M_m\mid\mathcal F_n] = M_n\) for \(m\ge n\). It is **closed** if \(M_n = \mathbb E[M_\infty\mid\mathcal F_n]\) for some \(M_\infty\in L^1\). Stopped (sub)martingales \(M_{n\wedge\tau}\) are (sub)martingales.
+- **Maximal inequality:** \(S_n = \max_{k\le n}|M_k|\) satisfies \(\mathbb P(S_n>a)\le\frac1a\mathbb E[|M_n|\mathbf 1_{S_n>a}]\).
+- **Doob \(L^p\), \(p>1\):** \(\mathbb E[\max_{k\le n}|M_k|^p]\le q^p\,\mathbb E|M_n|^p\), with \(\frac1p+\frac1q = 1\). For \(p=2\) the constant is \(4\).
+- **Optional stopping:** if \(M\) is closed and \(\sigma\le\tau\) are stopping times, \(\mathbb E[M_\tau\mid\mathcal F_\sigma] = M_\sigma\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+These are the discrete-time tools that every continuous-time proof in the course reduces to. Doob's inequality controls the **running maximum** of a martingale by its **final value**. That is how \(L^2\) estimates at one time become uniform estimates on a whole interval. In Ch4 it is used for the existence of \(\langle M\rangle\) and for \(\mathbb E\sup_{s\le t}M_s^2\le4\mathbb E\langle M\rangle_t\). Optional stopping says a fair game stays fair at stopping times, provided the martingale is closed (or the times are bounded).
+DEEP:
+**Maximal inequality.** Let \(\tau = \inf\{k:|M_k|>a\}\). On \(\{\tau = k\}\), \(a<|M_k|\le\mathbb E[|M_n|\mid\mathcal F_k]\), using Jensen, since \(|M|\) is a submartingale. Multiply by \(\mathbf 1_{\tau=k}\in\mathcal F_k\), take expectations, and sum over \(k\le n\), noting \(\{S_n>a\} = \{\tau\le n\}\).
+
+**\(L^p\) from the maximal inequality.** Write \(\mathbb E[S_n^p] = p\int_0^\infty a^{p-1}\mathbb P(S_n>a)\,da\le p\int_0^\infty a^{p-2}\mathbb E[|M_n|\mathbf 1_{S_n>a}]\,da = \frac{p}{p-1}\mathbb E[|M_n|S_n^{p-1}]\). Hölder's inequality gives \(\le q\,\|M_n\|_p\|S_n\|_p^{p-1}\), then divide by \(\|S_n\|_p^{p-1}\).
+
+**Optional stopping.** Show \(M_\tau = \mathbb E[M_\infty\mid\mathcal F_\tau]\) by decomposing on \(\{\tau = n\}\): \(\mathbb E[M_\infty\mid\mathcal F_\tau]\mathbf 1_{\tau=n} = \mathbb E[M_\infty\mid\mathcal F_n]\mathbf 1_{\tau=n} = M_n\mathbf 1_{\tau=n}\). Then use the tower property, since \(\mathcal F_\sigma\subset\mathcal F_\tau\).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch3 Def 17, Ex 18, Thm 19 — Continuous-time martingales; the three BM martingales; Doob's Lᵖ inequality
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+\(M\) is an \((\mathcal F_t)\)-**martingale** if it is adapted, \(\mathbb E|M_t|<\infty\), and \(\mathbb E[M_t\mid\mathcal F_s] = M_s\) for \(s\le t\).
+
+**Ex 18.** For a BM in its filtration, the following are martingales:
+\[
+B_t,\qquad B_t^2-t,\qquad \exp\big(\theta B_t-\tfrac{\theta^2}2t\big)\ (\theta\in\mathbb R).
+\]
+If \(M\) is a martingale and \(f\) is convex with \(f(M_t)\in L^1\), then \(f(M)\) is a submartingale.
+
+**Thm 19 (Doob).** If \(M\) is a càdlàg martingale and \(p>1\), then \(\mathbb E\big[\sup_{s\le t}|M_s|^p\big]\le q^p\,\mathbb E|M_t|^p\). In particular \(\mathbb E[\sup_{s\le t}M_s^2]\le4\,\mathbb E[M_t^2]\).
+PROOF:
+\(B^2-t\): write \(B_t = (B_t-B_s)+B_s\), with \(B_t-B_s\perp\mathcal F_s\), centred, of variance \(t-s\). Then \(\mathbb E[B_t^2\mid\mathcal F_s] = (t-s)+2B_s\cdot0+B_s^2\). Exponential: \(\mathbb E[e^{\theta(B_t-B_s)}] = e^{\theta^2(t-s)/2}\).
+
+Doob: apply the discrete inequality to \((M_{k2^{-n}})_{k\le2^nt}\), then let \(n\to\infty\). The sup over the dyadics increases to the sup over \([0,t]\) by right-continuity, and monotone convergence concludes. \(\square\)
+REFRESH: (none)
+EXPLANATION:
+The three martingales of BM carry its whole structure: \(B\) is fair, \(B^2-t\) says the "compensator" of \(B^2\) is \(t\), and the exponential encodes the Gaussian Laplace transform. The second one is the model for Chapter 4. For a general continuous local martingale \(M\), \(\langle M\rangle\) is **defined** as the unique increasing process that makes \(M^2-\langle M\rangle\) a local martingale, and for BM it is \(t\). Doob's inequality passes from discrete to continuous time by right-continuity alone.
+DEEP:
+**The pattern: discretise, then use right-continuity.** All continuous-time results of Chapter 3 are proved the same way. (1) Restrict to the dyadic grid \(D_n = \{k2^{-n}\}\), where \(M\) is a discrete martingale for \(\mathcal F^n_k = \mathcal F_{k2^{-n}}\). (2) Apply the discrete theorem. (3) Let \(n\to\infty\), using that càdlàg paths are determined by their values on the dyadics. For Doob, \(\sup_{D_n\cap[0,t]}|M_s|^p\uparrow\sup_{[0,t]}|M_s|^p\), and monotone convergence applies.
+
+**Remark 20.** The bound needs \(M_t\in L^p\). Otherwise it says nothing.
+
+**Exponential martingale, a preview.** By Itô's formula (coming), \(d\,e^{\theta B_t-\theta^2t/2} = \theta e^{\theta B_t-\theta^2t/2}dB_t\): the drift \(-\frac{\theta^2}2\) exactly cancels the Itô correction \(\frac12\theta^2\). Here it follows from \(\mathbb E[e^{\theta N}] = e^{\theta^2/2}\).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch3 Thm 21, Rem 23, Prop 24, Ex 22 — Optional stopping, stopped martingales, Laplace transform of τ_a
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Thm 21.** If \(M\) is a càdlàg **closed** martingale (\(M_t = \mathbb E[M_\infty\mid\mathcal F_t]\)) and \(\sigma\le\tau\) are stopping times, then \(\mathbb E[M_\tau\mid\mathcal F_\sigma] = M_\sigma\).
+
+**Rem 23.** (i) If \(\sigma\le\tau\le K\) (bounded times), closedness is not needed: apply the theorem to \(M_{\cdot\wedge K}\), which is closed by \(M_K\). (ii) The theorem can fail without closedness. With \(\tau = \inf\{t: B_t = 1\}<\infty\) a.s., \(\mathbb E[B_\tau] = 1\ne0 = B_0\).
+
+**Prop 24.** If \(M\) is a càdlàg martingale and \(\tau\) a stopping time, then the **stopped process** \(M^\tau = (M_{t\wedge\tau})\) is an \((\mathcal F_t)\)-martingale.
+
+**Ex 22.** For \(a,\lambda>0\), \(\mathbb E[e^{-\lambda\tau_a}] = e^{-a\sqrt{2\lambda}}\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+Optional stopping is the main computational tool of the chapter: evaluate a martingale at a stopping time and keep the expectation. The trap is integrability. BM stopped at \(\tau_1\) gains \(1\) for sure, which is possible only because \(B\) is not closed and \(\mathbb E\tau_1 = \infty\). The safe versions are bounded stopping times, closed martingales, and stopped martingales (Prop 24). Prop 24 is the one Chapter 4 builds on: local martingales are defined by stopping.
+DEEP:
+**Thm 21, idea.** Discretise. \(\tau_n = \lceil2^n\tau\rceil2^{-n}\) is a stopping time of the dyadic filtration with \(\mathcal F_\tau\subset\mathcal F^n_{\sigma_n}\). Discrete optional stopping gives \(\mathbb E[M_\infty\mathbf 1_A] = \mathbb E[M_{\tau_n}\mathbf 1_A]\) for \(A\in\mathcal F_\tau\). The family \(M_{\tau_n} = \mathbb E[M_\infty\mid\mathcal F^n_{\sigma_n}]\) is UI (conditional expectations of one \(L^1\) variable), and \(M_{\tau_n}\to M_\tau\) by right-continuity. So \(\mathbb E[M_\infty\mathbf 1_A] = \mathbb E[M_\tau\mathbf 1_A]\), i.e. \(M_\tau = \mathbb E[M_\infty\mid\mathcal F_\tau]\).
+
+**Ex 22, the computation to know.** \(N_t = e^{\theta B_{t\wedge\tau_a}-\frac{\theta^2}2(t\wedge\tau_a)}\) is a martingale (Prop 24) and \(0\le N_t\le e^{\theta a}\), so it is bounded, hence UI and closed. As \(t\to\infty\), \(N_t\to e^{\theta a-\theta^2\tau_a/2}\) (using \(\tau_a<\infty\)). Optional stopping gives \(\mathbb E[e^{\theta a-\theta^2\tau_a/2}] = 1\). Put \(\lambda = \theta^2/2\): \(\mathbb E[e^{-\lambda\tau_a}] = e^{-a\sqrt{2\lambda}}\).
+
+*Where boundedness matters:* \(\theta>0\) and the stopping keep \(B\le a\), which gives the uniform bound.
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch3 Thm 25, Thm 27 — Martingale convergence; L¹ convergence ⇔ UI ⇔ closed
+IMPORTANCE: half imp
+HIGHLIGHT: 0
+STATEMENT:
+**Thm 25.** A càdlàg martingale bounded in \(L^1\) (\(\sup_t\mathbb E|M_t|<\infty\)) converges a.s. to some \(M_\infty\) as \(t\to\infty\).
+
+**Thm 27.** For such \(M\), the following are equivalent: (i) \(M_t\to M_\infty\) in \(L^1\); (ii) \((M_t)_{t\ge0}\) is uniformly integrable; (iii) \(M_t = \mathbb E[M_\infty\mid\mathcal F_t]\) for all \(t\) (\(M\) is closed).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+A martingale bounded in \(L^1\) cannot oscillate forever, so it has an a.s. limit. Being UI is exactly what is needed for this limit to also be its "terminal value" \(M_\infty\), the variable that closes \(M\) and makes optional stopping work at unbounded times. Hoffmann's proof avoids upcrossings. It goes through \(L^2\) and then localises: \(L^2\)-bounded discrete martingales converge (orthogonal increments), Doob extends this to continuous time, and stopping at \(\tau_A = \inf\{|M_t|>A\}\) removes the \(L^2\) assumption.
+DEEP:
+**The five steps.** (1) A discrete \(L^2\)-bounded martingale has orthogonal increments, so \(\sum\mathbb E[(M_{k+1}-M_k)^2]<\infty\), it is Cauchy in \(L^2\), and it converges. (2) Continuous time, \(L^2\)-bounded: \(M_{t_n}\) converges in \(L^2\) along any \(t_n\to\infty\), to a limit that does not depend on the sequence. (3) A.s. convergence: \(\Delta_k = \sup_{s,t\ge k}|M_t-M_s|\) satisfies \(\mathbb E[\Delta_k^2]\le16\sup_{s\ge k}\mathbb E(M_s-M_k)^2\to0\) by Doob. (4) \(L^1\)-bounded gives \(\mathbb P(\sup_t|M_t|>a)\le C/a\), so \(M^*<\infty\) a.s. (5) Stop at \(\tau_A\). \(M^{\tau_A}\) is bounded by \(A\) plus one jump, so by (3) it converges. For \(A\) large, \(\tau_A = \infty\) a.s.
+
+This is the **localisation** idea in miniature: prove the result for bounded objects, then stop at the first time things get large. Chapter 4 does this systematically.
+
+**Thm 27.** (i)⇒(iii): pass to the limit in \(\mathbb E[M_{t+n}\mid\mathcal F_t] = M_t\), since conditional expectation is \(L^1\)-continuous. (iii)⇒(ii): \(\{\mathbb E[Z\mid\mathcal G]\}_{\mathcal G}\) is UI. (ii)⇒(i): a.s. convergence plus UI gives \(L^1\) convergence.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch3 Def 28, Prop 29, Prop 30 — (F_t)-Brownian motion; Wald's identities
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+\(B\) is an \((\mathcal F_t)\)-**Brownian motion** if it is adapted and, for every \(s\), \((B_{t+s}-B_s)_t\) is a BM independent of \(\mathcal F_s\). A BM is an \((\mathcal F_t)\)-BM in its canonical filtration, in its natural augmentation (by Blumenthal), and in \(\mathcal F_t\vee\mathcal G_t\) for any filtration \(\mathcal G\) independent of \(B\). The strong Markov property holds for \((\mathcal F_t)\)-stopping times.
+
+**Prop 30 (Wald).** If \(\tau\) is a stopping time with \(\mathbb E[\tau]<\infty\), then \(B_\tau\in L^2\), \(\mathbb E[B_\tau] = 0\) and \(\mathbb E[B_\tau^2] = \mathbb E[\tau]\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+In stochastic calculus BM always lives in a filtration that may carry more information than \(B\) itself (other assets, initial conditions). What matters is that future increments are independent of everything in \(\mathcal F_s\). Wald's identities are optional stopping for \(B\) and \(B^2-t\). They are not automatic, since \(B\) is not closed, and they need \(\mathbb E\tau<\infty\). The proof is a model of the localise-then-pass-to-the-limit argument used everywhere in Chapter 4.
+DEEP:
+**Step 1 (stop at \(t\wedge\tau\)).** By Prop 24, \(B_{t\wedge\tau}\) and \(B_{t\wedge\tau}^2-t\wedge\tau\) are martingales. So \(\mathbb E[B_{t\wedge\tau}^2] = \mathbb E[t\wedge\tau]\le\mathbb E\tau\).
+
+**Step 2 (UI).** \((B_{t\wedge\tau})_t\) is bounded in \(L^2\), hence UI, and it converges a.s. to \(B_\tau\) (as \(\tau<\infty\)). It is closed by \(B_\tau\), so \(\mathbb E[B_\tau] = 0\).
+
+**Step 3 (second moment).** Doob gives \(\mathbb E[\sup_tB_{t\wedge\tau}^2]\le4\mathbb E\tau\). So \(B_{t\wedge\tau}^2\) is dominated by an integrable variable, as is \(t\wedge\tau\le\tau\). Hence \(B_{t\wedge\tau}^2-t\wedge\tau\) is UI with limit \(B_\tau^2-\tau\), and \(\mathbb E[B_\tau^2-\tau] = 0\).
+
+**Example.** \(\tau = \inf\{t: |B_t| = a\}\) has \(\mathbb E\tau<\infty\), so \(\mathbb E\tau = \mathbb E B_\tau^2 = a^2\). For \(\tau_1\) (one-sided), \(\mathbb E\tau_1 = \infty\), and indeed \(\mathbb E B_{\tau_1} = 1\ne0\).
+
+===NOTE===
+TITLE: Part 4 — Chapter 4: Continuous semimartingales (≈65 min, the most important part)
+CONTENT:
+Chapter 4 prepares the integrators of stochastic calculus. A continuous semimartingale is \(X = X_0 + M + V\): a **local martingale** \(M\), the noise, plus a **finite variation** process \(V\), the drift. You can integrate against \(V\) path by path, as a Stieltjes integral. You cannot do that against \(M\): Thm 18 shows a non-constant continuous local martingale **must** have infinite variation, like BM. What replaces variation for \(M\) is the **quadratic variation** \(\langle M\rangle\) (Thm 20, which Hoffmann calls the most important and most technical result of the course). The stochastic integral \(\int H\,dM\) will be built in \(L^2(d\langle M\rangle)\), exactly as the Wiener integral was built in \(L^2(dt)\).
+
+Order of reading: finite variation (3 blocks, quick), local martingales (2 blocks), the bracket (3 blocks, slowly), semimartingales (1 block).
+
+===BLOCK===
+KIND: definition
+TITLE: Ch4 Prop 1, Def 2, Prop 4, Rem 5–6 — Stieltjes measures and finite variation functions
+HIGHLIGHT: 1
+STATEMENT:
+**Prop 1.** If \(F:[0,T]\to\mathbb R_+\) is continuous, non-decreasing and \(F(0) = 0\), there is a unique positive measure \(dF\) with \(dF((s,t]) = F(t)-F(s)\). It has no atoms.
+
+**Def 2.** A continuous \(a:[0,T]\to\mathbb R\) with \(a(0) = 0\) has **finite variation** if \(a(t) = da([0,t])\) for a signed measure \(da\) (a difference of two finite positive measures). Example: \(a\in C^1\), with \(da = a'(t)\,dt\).
+
+**Prop 4 (Jordan).** There is a unique pair of **mutually singular** positive measures with \(da = da_+-da_-\). The **total variation** is \(|da| = da_++da_-\). Then \(\big|\int f\,da\big|\le\int|f|\,|da|\), and \(g(t) = \int_0^tf\,da\) is again continuous with finite variation, with \(dg = f\,da\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+This is the deterministic theory of integrating against a function \(a\) instead of against \(dt\). The function \(a\) has to be a difference of two increasing functions, and then \(\int f\,da\) is a Lebesgue integral against a signed measure. This is how the drift part \(V\) of a semimartingale is handled, path by path. The key point is that only functions of finite variation qualify, and Brownian paths do not.
+DEEP:
+**Existence in Prop 1.** As for a distribution function: with the generalised inverse \(G(r) = \inf\{t: F(t)>r\}\) and \(U\) uniform on \([0,F(T))\), the law of \(G(U)\) times \(F(T)\) has the right mass on intervals. **Uniqueness:** intervals \((s,t]\) form a \(\pi\)-system.
+
+**Jordan decomposition.** Given any \(da = \mu_1-\mu_2\), let \(\nu = \mu_1+\mu_2\) and \(h = \frac{d\mu_1}{d\nu}-\frac{d\mu_2}{d\nu}\) (Radon–Nikodym). Then \(da_\pm = h_\pm\,d\nu\), carried by \(\{h\ge0\}\) and \(\{h<0\}\). Uniqueness: \(\mu_1(F) = \sup\{da(C): C\subseteq F\}\), so the minimal decomposition is determined by \(da\).
+
+**Remark 3.** \(da\) is unique, but \(da = \mu_1-\mu_2\) is not. Different decompositions differ by adding the same measure to both parts. Mutual singularity picks the minimal one.
+
+**No atoms.** \(da(\{s\}) = a(s)-a(s-) = 0\) by continuity, and \(da_\pm(\{s\}) = \max(\pm da(\{s\}),0) = 0\).
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch4 Prop 7, Lemma 8 — Total variation as a sup of sums; Riemann–Stieltjes sums
+IMPORTANCE: half imp
+HIGHLIGHT: 1
+STATEMENT:
+**Prop 7.** If \(a\) has finite variation, then for \(t\in(0,T]\)
+\[
+|da|([0,t]) = \sup\Big\{\sum_{i=1}^p|a(t_i)-a(t_{i-1})|:\ 0 = t_0<\dots<t_p = t\Big\} = \lim_{n\to\infty}\sum_{i=1}^{2^n}\big|a(i2^{-n}t)-a((i-1)2^{-n}t)\big|.
+\]
+**Lemma 8.** If \(a\) is continuous with finite variation and \(f\) is continuous, then for subdivisions with mesh \(\to0\),
+\[
+\int_0^Tf(s)\,da(s) = \lim_n\sum_if(t_{i-1}^n)\big(a(t_i^n)-a(t_{i-1}^n)\big).
+\]
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+The measure-theoretic total variation coincides with the elementary one, the sup of sums of absolute increments, and the dyadic sums suffice to compute it. This matters for two reasons. First, \(|dA|([0,t])\) of a process becomes a countable limit of measurable functions, hence adapted (Rem 10). Second, it is the quantity used in the proofs of Thm 18 and Prop 35. Lemma 8 says Stieltjes integrals of continuous functions are limits of left-point Riemann sums. The stochastic integral will be defined by the same sums with \(da\) replaced by \(dM\), with convergence in probability instead of pointwise.
+DEEP:
+**Lower bound (easy).** \(\sum|a(t_i)-a(t_{i-1})| = \sum|da((t_{i-1},t_i])|\le\sum|da|((t_{i-1},t_i])\le|da|([0,t])\).
+
+**Upper bound (a martingale proof).** On \(\Omega = (0,t]\) with the probability \(\mathbb P = |da|/|da|((0,t])\), let \(X = \mathbf 1_{D_+}-\mathbf 1_{D_-}\), the sign of \(da\) relative to \(|da|\). The dyadic \(\sigma\)-fields \(\mathcal D_n\) increase to the Borel \(\sigma\)-field, and \(X_n = \mathbb E[X\mid\mathcal D_n] = \sum_i\frac{da(I_i^n)}{|da|(I_i^n)}\mathbf 1_{I_i^n}\) is a bounded martingale. It converges in \(L^1\) to \(X\) (Ch3 Thm 27). Hence
+\[
+\frac{S_n}{|da|((0,t])} = \mathbb E|X_n|\to\mathbb E|X| = 1.
+\]
+This uses Chapter 3 machinery to prove a deterministic statement.
+
+**Lemma 8.** \(f_n = \sum_if(t_{i-1})\mathbf 1_{(t_{i-1},t_i]}\to f\) uniformly (uniform continuity), \(|f_n|\le\sup|f|\), and \(|da|\) is finite with no atom at 0. Dominated convergence concludes.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch4 Def 9, Rem 10, Prop 11 — Finite variation processes and the integral H·A
+IMPORTANCE: half imp
+HIGHLIGHT: 1
+STATEMENT:
+**Def 9.** A **finite variation process** \(A\) is an adapted process whose paths are continuous with finite variation on every \([0,T]\), with \(A_0 = 0\). (By completeness we may assume this for every \(\omega\).)
+
+**Rem 10.** \(A = A^+-A^-\) with \(A^\pm_t = \frac12\big(|dA|([0,t])\pm A_t\big)\) continuous, non-decreasing and adapted. Adaptedness of \(|dA|([0,t])\) comes from the dyadic formula of Prop 7.
+
+**Prop 11.** If \(H\) is progressive and \(\int_0^t|H_s|\,|dA_s|<\infty\) a.s. for every \(t\), then \((H\cdot A)_t := \int_0^tH_s\,dA_s\), defined \(\omega\) by \(\omega\), is again a finite variation process.
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+For finite variation integrators, stochastic integration is just Stieltjes integration done separately for each \(\omega\). The only probabilistic content is that the result must be **adapted**, which is needed for it to be part of a semimartingale and for further integration. This is exactly where **progressive measurability** of \(H\) is used: a merely adapted \(H\) could produce a non-adapted integral. A typical example is \(\int_0^tH_s\,ds\) for a bounded progressive \(H\).
+DEEP:
+**Path properties.** Continuity and finite variation of \(t\mapsto\int_0^tH_s(\omega)\,dA_s(\omega)\) follow from Rem 6(iii) applied for each fixed \(\omega\).
+
+**Adaptedness, the real content.** Split \(H = H_+-H_-\) and \(A = A^+-A^-\), so we may assume \(H\ge0\) and \(A\) non-decreasing. (i) For \(H = \mathbf 1_{(u,v]}\mathbf 1_\Gamma\) with \(\Gamma\in\mathcal F_t\) and \(u<v\le t\): \((H\cdot A)_t = \mathbf 1_\Gamma(A_v-A_u)\in\mathcal F_t\). These sets form a \(\pi\)-system generating \(\mathcal B([0,t])\otimes\mathcal F_t\). The monotone class theorem extends this to \(H = \mathbf 1_G\) for every \(G\) in that product \(\sigma\)-field. (ii) A progressive \(H\ge0\) is, on \([0,t]\), an increasing limit of simple functions of such sets. Monotone convergence concludes.
+
+**Used next.** The FV part \(V\) of a semimartingale, \(\int H\,dV\), and \(\int H_s\,d\langle M\rangle_s\), which is how the stochastic integral's isometry will be written.
+
+===BLOCK===
+KIND: proposition
+TITLE: Ch4 Def 13, Rem 14–15, Prop 16, Rem 17 — Local martingales
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Def 13.** An adapted continuous \(M\) is a **(continuous) local martingale** if there are stopping times \(\tau_n\uparrow\infty\) a.s. (a **localising sequence**) such that each \(M^{\tau_n}-M_0\) is a uniformly integrable martingale. ("UI" can be replaced by "martingale", using \(\tau_n\wedge n\).)
+
+**Rem 14–15.** \(M_t\) need not be integrable, and \(M_0\) is any \(\mathcal F_0\)-measurable variable. Continuous martingales are local martingales. Local martingales form a vector space. If \(M\) is a local martingale, so is \(M^\tau\) for any stopping time \(\tau\). If \(X\in\mathcal F_0\) and \(M_0=0\), then \(XM\) is a local martingale.
+
+**Prop 16.** Let \(M\) be a continuous local martingale.
+(i) If \(M_0\in L^1\) and \(M\ge0\), then \(M\) is a **supermartingale**.
+(ii) If \(\mathbb E[\sup_{s\le t}|M_s|]<\infty\) for every \(t\), then \(M\) is a **martingale**.
+(iii) \(\tau_n = \inf\{t: |M_t-M_0| = n\}\) is always localising.
+
+**Rem 17 (caution).** Even if \((M_s)_{s\le t}\) is UI for every \(t\), \(M\) need not be a martingale. There are local martingales bounded in \(L^2\) on every \([0,t]\) that are not martingales.
+PROOF:
+(i) \(\mathbb E[M_{t\wedge\tau_n}\mid\mathcal F_s] = M_{s\wedge\tau_n}\). Let \(n\to\infty\) with conditional Fatou (\(M\ge0\)): \(\mathbb E[M_t\mid\mathcal F_s]\le M_s\). Taking \(s=0\) gives \(\mathbb E M_t\le\mathbb EM_0<\infty\). (ii) \(|M_{t\wedge\tau_n}|\le\sup_{s\le t}|M_s|\in L^1\), so conditional dominated convergence applies. (iii) \((M-M_0)^{\tau_n}\) is a local martingale bounded by \(n\), so by (ii) it is a bounded, hence UI, martingale. Continuity gives \(\tau_n\to\infty\). \(\square\)
+REFRESH:
+**Stopped process** (Ch3 Prop 24): if \(M\) is a càdlàg martingale and \(\tau\) a stopping time, \(M^\tau = (M_{t\wedge\tau})_t\) is a martingale.
+EXPLANATION:
+A local martingale is a process that becomes a true martingale once you stop it before it gets too big. The class is needed because stochastic integrals \(\int H\,dB\) with merely \(\int_0^tH^2\,ds<\infty\) a.s. are local martingales but not always martingales. Working "up to localisation" lets every theorem be proved for bounded martingales and then extended. Prop 16 lists when a local martingale is a true one: domination of the running sup. Remark 17 warns that weaker-looking integrability does **not** suffice. A positive local martingale is only a supermartingale; this happens with \(e^{\int H\,dB-\frac12\int H^2\,ds}\) in Girsanov's theorem.
+DEEP:
+**The localisation pattern, which is used constantly.** To prove a property P of a local martingale \(M\): (1) prove P for bounded martingales; (2) stop at \(\tau_n = \inf\{t:|M_t|\ge n\}\), so that \(M^{\tau_n}\) is bounded and has P; (3) check that P for every \(M^{\tau_n}\) gives P for \(M\), using \(\tau_n\uparrow\infty\). Thm 18 and Thm 20 are both proved this way. Rem 15(iii) adds that two localising sequences can be combined by taking minima.
+
+**Why (i) gives only a supermartingale.** Fatou gives an inequality, not an equality. Mass can escape to infinity: \(M_{t\wedge\tau_n}\to M_t\) a.s. but not in \(L^1\). The classical example is \(1/|W_t|\) for a 3-dimensional BM \(W\) started away from 0. It is a positive local martingale with \(\mathbb E[1/|W_t|]\) strictly decreasing, so it is not a martingale.
+
+**Why (ii) is the usable criterion.** Domination of \(\sup_{s\le t}|M_s|\) is what makes conditional dominated convergence work. Combined with Doob, it gives Thm 25: \(\mathbb E\langle M\rangle_t<\infty\) ⇒ \(\mathbb E\sup_{s\le t}M_s^2\le4\mathbb E\langle M\rangle_t\) ⇒ true martingale.
+
+**Why (iii) uses continuity.** At \(\tau_n\), \(|M-M_0| = n\) exactly, with no overshoot, so the stopped process is bounded by \(n\).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch4 Thm 18 — A continuous local martingale with finite variation is constant
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+If \(M\) is a continuous local martingale with finite variation, then a.s. \(M_t = M_0\) for all \(t\ge0\). The same holds on a finite horizon \([0,T]\).
+
+Continuity is essential: for a Poisson process \(N\) of intensity \(\lambda\), \(N_t-\lambda t\) is a martingale with finite variation and is not constant.
+PROOF:
+Assume \(M_0 = 0\). **Bounded case** (\(|M|\le K\), \(\int_0^\infty|dM|\le K\), true martingale). For any subdivision of \([0,t]\), by orthogonality of martingale increments,
+\[
+\mathbb E[M_t^2] = \sum_i\mathbb E[(M_{t_i}-M_{t_{i-1}})^2]\le\mathbb E\Big[\max_i|M_{t_i}-M_{t_{i-1}}|\sum_i|M_{t_i}-M_{t_{i-1}}|\Big]\le K\,\mathbb E\big[\max_i|M_{t_i}-M_{t_{i-1}}|\big].
+\]
+As the mesh \(\to0\), \(\max_i|\Delta_iM|\to0\) by uniform continuity, and it is bounded by \(2K\). Dominated convergence gives \(\mathbb E[M_t^2] = 0\).
+
+**General case.** \(\tau_n = \inf\{t: |M_t|+\int_0^t|dM_s|\ge n\}\) is a stopping time (the integrand is continuous and adapted by Rem 10) and \(\tau_n\uparrow\infty\). \(M^{\tau_n}\) is a local martingale bounded by \(n\), so it is a true martingale (Prop 16(ii)) with variation \(\le n\). By the bounded case \(M^{\tau_n}\equiv0\). Let \(n\to\infty\). \(\square\)
+REFRESH: (none)
+EXPLANATION:
+This theorem separates the two parts of a semimartingale: the **noise** (local martingale) and the **drift** (finite variation) cannot overlap, because the only process that is both is a constant. Two consequences used immediately: (1) the decomposition \(X = X_0+M+V\) is **unique**; (2) the bracket \(\langle M\rangle\) is **unique**, since two candidates differ by a continuous local martingale with finite variation. It also explains why stochastic integrals cannot be Stieltjes integrals: any non-trivial continuous martingale has infinite variation, like BM.
+DEEP:
+**The idea is Ch2 Cor 13 in reverse.** For BM, \(\sum(\Delta B)^2\to t>0\) forced infinite variation. Here finite variation forces \(\sum(\Delta M)^2\to0\). For a martingale, \(\mathbb E[\sum(\Delta M)^2] = \mathbb E[M_t^2]\) (orthogonal increments, \(M_0=0\)), so \(M_t = 0\).
+
+**Step by step.** (a) \(\mathbb E[M_t^2] = \mathbb E[\sum_i(\Delta_iM)^2]\): expand \(M_t = \sum_i\Delta_iM\). Cross terms vanish, since \(\mathbb E[\Delta_iM\,\Delta_jM] = \mathbb E[\Delta_iM\,\mathbb E[\Delta_jM\mid\mathcal F_{t_{j-1}}]] = 0\) for \(i<j\). This needs \(M\in L^2\), hence the bounded case first. (b) Bound one factor of \((\Delta_iM)^2\) by the max and sum the other, which gives the total variation, at most \(K\). (c) The max goes to 0 by continuity of paths. **This is where continuity is used**, and the Poisson example fails exactly here: its jumps of size 1 do not shrink.
+
+**Localisation.** The stopping time stops both \(|M|\) and the accumulated variation at level \(n\), so both bounds of the bounded case hold for \(M^{\tau_n}\). Without the \(\int|dM|\) term, the variation could be unbounded.
+
+**Used next:** uniqueness in Thm 20 and Prop 29(ii), uniqueness of the semimartingale decomposition (Def 33), Cor 27(ii).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch4 Thm 20, Rem 21 — The quadratic variation ⟨M⟩ of a continuous local martingale
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Thm 20.** Let \(M\) be a continuous local martingale. There is a unique (up to indistinguishability) continuous, adapted, non-decreasing process \(\langle M\rangle\) with \(\langle M\rangle_0 = 0\) such that
+\[
+M^2-\langle M\rangle\ \text{is a local martingale.}
+\]
+Moreover, for every \(t>0\) and subdivisions \(\Delta_n\) of \([0,t]\) with \(|\Delta_n|\to0\),
+\[
+\sum_{i=1}^{p_n}\big(M_{t_i^n}-M_{t_{i-1}^n}\big)^2\xrightarrow[n\to\infty]{\mathbb P}\langle M\rangle_t.
+\]
+\(\langle M\rangle\) does not depend on \(M_0\): \(\langle M\rangle = \langle M-M_0\rangle\).
+
+**Rem 21.** (i) For a BM, \(\langle B\rangle_t = t\) (because \(B_t^2-t\) is a martingale). (ii) Discrete analogue: for an \(L^2\) martingale \((M_n)\), \(A_n = \sum_{k\le n}\mathbb E[(M_k-M_{k-1})^2\mid\mathcal F_{k-1}]\) makes \(M^2-A\) a martingale. In continuous time, continuity of \(\langle M\rangle\) replaces predictability.
+PROOF: (none)
+REFRESH:
+**Doob's \(L^2\) inequality** (Ch3 Thm 19): \(\mathbb E[\sup_{s\le t}|X_s|^2]\le4\,\mathbb E[X_t^2]\) for a càdlàg martingale \(X\).
+EXPLANATION:
+Hoffmann calls this the most important and most technical result of the lectures. \(\langle M\rangle\) is the "clock" of \(M\): the accumulated squared increments, \((dM_t)^2 = d\langle M\rangle_t\). It is characterised in two equivalent ways, algebraically (it is what you subtract from \(M^2\) to get a local martingale) and pathwise (the limit of sums of squared increments). It replaces \(t\) everywhere when BM is replaced by a general \(M\). In Itô's formula the correction term will be \(\frac12f''(M)\,d\langle M\rangle\), and the integrals \(\int H\,dM\) will be defined for \(H\) with \(\int H^2\,d\langle M\rangle<\infty\). What to retain from the proof: uniqueness comes from Thm 18; existence comes from the identity \(M^2 = 2\int M\,dM + \sum(\Delta M)^2\), with \(L^2\) limits controlled by Doob's inequality.
+DEEP:
+**Uniqueness (2 lines).** If \(M^2-A\) and \(M^2-\widetilde A\) are local martingales, then \(A-\widetilde A\) is a continuous local martingale with finite variation and value 0 at 0. By Thm 18 it is \(\equiv0\).
+
+**Existence, Step 1: \(M\) bounded, \(M_0 = 0\).** The algebraic identity \(b^2-a^2 = 2a(b-a)+(b-a)^2\), summed along \(\Delta_n\) and stopped at \(s\), gives the **fundamental decomposition**
+\[
+M_s^2 = 2X^n_s + A^n_s,\qquad X^n_s = \sum_iM_{t_{i-1}}\big(M_{t_i\wedge s}-M_{t_{i-1}\wedge s}\big),\quad A^n_s = \sum_i\big(M_{t_i\wedge s}-M_{t_{i-1}\wedge s}\big)^2.
+\]
+\(X^n\) is a Riemann sum for "\(\int M\,dM\)". Each \(X^n\) is a bounded continuous martingale (Lemma 23, first part).
+- **Lemma 23:** \(\mathbb E[(X^n_t-X^m_t)^2]\to0\). On the common refinement, \(X^n_t-X^m_t = \sum_jH_{j-1}(M_{r_j}-M_{r_{j-1}})\) with \(H_{j-1}\) the difference of two "left-point" values of \(M\). Orthogonality of increments and a telescoping trick give \(\mathbb E[(X^n_t-X^m_t)^2]\le K^2\,\mathbb E[\overline H^2]\), and \(\overline H\le\omega_M(|\Delta_n|\vee|\Delta_m|)\to0\) by uniform continuity.
+- **Doob** upgrades this to \(\mathbb E[\sup_{s\le t}|X^n_s-X^m_s|^2]\to0\).
+- **Lemma 22 (completeness):** a sequence of continuous adapted processes that is Cauchy in this sup-\(L^2\) norm converges to a continuous adapted \(X\). (Extract a subsequence with \(\|\cdot\|\le2^{-k}\); the series then converges uniformly a.s.)
+- \(X\) is a martingale (\(L^2\) limits of martingales). Set \(A := M^2-2X\): continuous, adapted, \(A_0 = 0\), and \(M^2-A = 2X\) is a martingale. \(A^n\to A\) uniformly in \(L^2\), so \(\sum(\Delta M)^2 = A^n_t\to A_t\).
+- \(A\) is **non-decreasing**: \(A^n\) is non-decreasing on the grid points, and between grid points the error is at most \(\omega_M(|\Delta_n|)^2\to0\).
+- Glue the constructions on \([0,N]\) by uniqueness.
+
+**Step 2: local martingale, \(M_0 = 0\).** Stop at \(\tau_n = \inf\{|M_s|\ge n\}\). By uniqueness, \(\langle M^{\tau_m}\rangle\) stopped at \(\tau_n\) equals \(\langle M^{\tau_n}\rangle\) for \(m\ge n\). So the brackets are consistent and define \(A\) with \(A^{\tau_n} = \langle M^{\tau_n}\rangle\). Then \((M^2-A)^{\tau_n}\) is a martingale, so \(M^2-A\) is a local martingale. Convergence in probability: on \(\Omega_k = \{\tau_k\ge t\}\), whose probability tends to 1, the sums for \(M\) and \(M^{\tau_k}\) coincide. **This is why only convergence in probability survives.**
+
+**Step 3: general \(M_0\).** \(M^2-\langle M-M_0\rangle = (N^2-\langle N\rangle)+2M_0N+M_0^2\) with \(N = M-M_0\), and each term is a local martingale.
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch4 Prop 24, Thm 25, Rem 26, Cor 27 — Stopping the bracket; when is M a true L² martingale?
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Prop 24.** \(\langle M^\tau\rangle = \langle M\rangle^\tau\) for every stopping time \(\tau\).
+
+**Thm 25.** Let \(M\) be a continuous local martingale with \(M_0 = 0\). Then
+\[
+\mathbb E[\langle M\rangle_t]<\infty\ \ \forall t\quad\Longleftrightarrow\quad M\text{ is a true martingale with }\mathbb E[M_t^2]<\infty\ \ \forall t.
+\]
+In that case \(M^2-\langle M\rangle\) is a true martingale and
+\[
+\mathbb E[M_t^2] = \mathbb E[\langle M\rangle_t],\qquad\mathbb E\big[\sup_{s\le t}M_s^2\big]\le4\,\mathbb E[\langle M\rangle_t].
+\]
+**Rem 26.** If \(M_0 = 0\) and \(\mathbb E[\langle M\rangle_t^{1/2}]<\infty\) for all \(t\), then \(M\) is a martingale (proved later, via BDG).
+
+**Cor 27.** (ii) If \(M_0 = 0\) and \(\langle M\rangle\equiv0\), then \(M\equiv0\).
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+Thm 25 is the **isometry** that the stochastic integral will be built on: \(\mathbb E[M_t^2] = \mathbb E\langle M\rangle_t\). For \(M = \int H\,dB\) this will read \(\mathbb E[(\int_0^tH\,dB)^2] = \mathbb E\int_0^tH_s^2\,ds\), with \(\langle\int H\,dB\rangle = \int H^2\,ds\). It also gives the practical test for "local martingale ⇒ martingale": check that the expected bracket is finite. Cor 27(ii) says a local martingale with zero bracket does not move. Variance is measured by the bracket.
+DEEP:
+**Prop 24.** \((M^2-\langle M\rangle)^\tau = (M^\tau)^2-\langle M\rangle^\tau\) is a local martingale (stopping preserves local martingales), and \(\langle M\rangle^\tau\) is continuous, adapted, non-decreasing and null at 0. Uniqueness in Thm 20 concludes.
+
+**Thm 25, the proof to know.** Localise with \(\tau_n = \inf\{t: |M_t|+\langle M\rangle_t\ge n\}\). Then \((M^2-\langle M\rangle)^{\tau_n}\) is a bounded local martingale, hence a martingale, so
+\[
+\mathbb E[M_{t\wedge\tau_n}^2] = \mathbb E[\langle M\rangle_{t\wedge\tau_n}].
+\]
+(⇐) If \(M\) is an \(L^2\) martingale, let \(n\to\infty\). The right side converges by monotone convergence. The left side converges by dominated convergence with \(\sup_{s\le t}M_s^2\in L^1\) (Doob). So \(\mathbb E\langle M\rangle_t = \mathbb EM_t^2<\infty\).
+(⇒) Doob for the bounded martingale \(M^{\tau_n}\) gives \(\mathbb E[\sup_{s\le t}M_{s\wedge\tau_n}^2]\le4\mathbb E\langle M\rangle_{t\wedge\tau_n}\le4\mathbb E\langle M\rangle_t\). Monotone convergence then gives \(\mathbb E[\sup_{s\le t}M_s^2]\le4\mathbb E\langle M\rangle_t<\infty\). Prop 16(ii) now says \(M\) is a martingale.
+In both cases \(\sup_{s\le t}|M_s^2-\langle M\rangle_s|\) is integrable, so Prop 16(ii) makes \(M^2-\langle M\rangle\) a martingale.
+
+**Cor 27(ii).** \(\mathbb E M_t^2 = \mathbb E\langle M\rangle_t = 0\), so \(M_t = 0\) a.s. for each \(t\), and continuity gives \(M\equiv0\).
+
+===BLOCK===
+KIND: theorem
+TITLE: Ch4 Def 28, Prop 29, Def 30, Thm 32 — The bracket ⟨M,N⟩ and the Kunita–Watanabe inequality
+IMPORTANCE: imp
+HIGHLIGHT: 1
+STATEMENT:
+**Def 28 (polarisation).** \(\langle M,N\rangle = \frac12\big(\langle M+N\rangle-\langle M\rangle-\langle N\rangle\big)\). So \(\langle M,M\rangle = \langle M\rangle\).
+
+**Prop 29.** (i) \((M,N)\mapsto\langle M,N\rangle\) is bilinear and symmetric. (ii) \(\langle M,N\rangle\) is the unique continuous adapted finite variation process (null at 0) such that \(MN-\langle M,N\rangle\) is a local martingale. (iii) \(\sum_i(M_{t_i}-M_{t_{i-1}})(N_{t_i}-N_{t_{i-1}})\xrightarrow{\mathbb P}\langle M,N\rangle_t\). (iv) \(\langle M,N\rangle^\tau = \langle M^\tau,N^\tau\rangle = \langle M,N^\tau\rangle\).
+
+**Def 30.** \(M,N\) are **orthogonal** if \(\langle M,N\rangle = 0\), i.e. \(MN\) is a local martingale. Independent local martingales are orthogonal.
+
+**Thm 32 (Kunita–Watanabe).** For continuous local martingales \(M,N\) and measurable processes \(H,K\), a.s. for all \(t\),
+\[
+\int_0^t|H_sK_s|\,|d\langle M,N\rangle_s|\le\Big(\int_0^tH_s^2\,d\langle M\rangle_s\Big)^{1/2}\Big(\int_0^tK_s^2\,d\langle N\rangle_s\Big)^{1/2}.
+\]
+PROOF: (none)
+REFRESH: (none)
+EXPLANATION:
+The cross bracket is the covariance analogue of \(\langle M\rangle\): \(dM\,dN = d\langle M,N\rangle\). It will appear in Itô's formula for functions of several processes and in the product rule \(d(MN) = M\,dN+N\,dM+d\langle M,N\rangle\). Two BMs with correlation \(\rho\) have \(\langle B,W\rangle_t = \rho t\). Kunita–Watanabe is Cauchy–Schwarz for brackets, holding path by path. It is the inequality that will make \(\int H\,d\langle M,N\rangle\) well-defined, and it is the key estimate in characterising the stochastic integral by \(\langle H\cdot M,N\rangle = H\cdot\langle M,N\rangle\).
+DEEP:
+**Prop 29(ii).** Two candidates differ by a continuous local martingale with finite variation, so they are equal by Thm 18. Existence: \(MN-\langle M,N\rangle = \frac12\big[((M+N)^2-\langle M+N\rangle)-(M^2-\langle M\rangle)-(N^2-\langle N\rangle)\big]\). It has finite variation as a difference of non-decreasing processes. (iii) follows from Thm 20 by \((a+b)^2-a^2-b^2 = 2ab\).
+
+**Kunita–Watanabe, idea.** It is the proof of Cauchy–Schwarz via a discriminant, done measure by measure. For each rational \(x\), \(\langle M+xN\rangle = \langle M\rangle+2x\langle M,N\rangle+x^2\langle N\rangle\) is non-decreasing. So, as measures on \([0,t]\), \(\mu+2x\zeta+x^2\nu\ge0\), where \(\mu = d\langle M\rangle\), \(\nu = d\langle N\rangle\), \(\zeta = d\langle M,N\rangle\). All three are absolutely continuous with respect to \(\eta = d(\langle M+N\rangle+\langle M-N\rangle)\) (Lemma 31). Writing the densities \(\alpha,\beta,\gamma\): \(\alpha+2x\gamma+x^2\beta\ge0\) for all \(x\), so \(\gamma^2\le\alpha\beta\) \(\eta\)-a.e. Then
+\[
+\int|hk|\,|\zeta| = \int|hk||\gamma|\,d\eta\le\int|h|\sqrt\alpha\,|k|\sqrt\beta\,d\eta\le\Big(\int h^2\alpha\,d\eta\Big)^{1/2}\Big(\int k^2\beta\,d\eta\Big)^{1/2}.
+\]
+**Where the rationals are used:** only countably many \(x\) are needed to get one common null set, and continuity in \(x\) gives all real \(x\).
+
+**Exercise (orthogonality).** If \(M\) and \(N\) are independent, \(MN\) is a local martingale, so \(\langle M,N\rangle = 0\).
+
+===BLOCK===
+KIND: definition
+TITLE: Ch4 Def 33–34, Prop 35 — Continuous semimartingales and their bracket
+HIGHLIGHT: 1
+STATEMENT:
+**Def 33.** \(X\) is a **continuous semimartingale** if \(X_t = X_0+M_t+V_t\), where \(X_0\) is \(\mathcal F_0\)-measurable, \(M\) is a continuous local martingale with \(M_0 = 0\), and \(V\) is a finite variation process (\(V_0 = 0\)). The decomposition is **unique** up to indistinguishability: if \(X_0+M+V = X_0+M'+V'\), then \(M-M' = V'-V\) is a local martingale with finite variation, hence 0 by Thm 18.
+
+**Def 34.** \(\langle X\rangle := \langle M\rangle\) and \(\langle X,\widetilde X\rangle := \langle M,\widetilde M\rangle\). The finite variation parts do not count.
+
+**Prop 35.** For subdivisions of \([0,t]\) with mesh \(\to0\),
+\[
+\sum_i\big(X_{t_i}-X_{t_{i-1}}\big)\big(\widetilde X_{t_i}-\widetilde X_{t_{i-1}}\big)\xrightarrow{\mathbb P}\langle X,\widetilde X\rangle_t.
+\]
+PROOF:
+By polarisation take \(X = \widetilde X\). Expand: \(\sum(\Delta X)^2 = \sum(\Delta M)^2+\sum(\Delta V)^2+2\sum\Delta M\Delta V = I_n+II_n+III_n\). Thm 20 gives \(I_n\to\langle M\rangle_t\) in probability. For the rest,
+\[
+|II_n|+|III_n|\le\Big(2\max_i|\Delta_iM|+\max_i|\Delta_iV|\Big)\sum_i|\Delta_iV|,
+\]
+where the sum is \(\le\int_0^t|dV|<\infty\) and the max tends to 0 a.s. by uniform continuity. \(\square\)
+IMPORTANCE: imp
+REFRESH: (none)
+EXPLANATION:
+This is the class of processes that stochastic calculus works with: noise plus drift, for example \(X_t = x+\int_0^t\sigma_s\,dB_s+\int_0^tb_s\,ds\), a diffusion or an asset price. Its quadratic variation sees only the noise. Drift terms are smooth on the scale of squared increments and contribute nothing, which is \(dV\,dM = (dV)^2 = 0\) in the multiplication table. Itô's formula for \(f(X)\) will involve \(\langle X\rangle = \langle M\rangle\) only.
+DEEP:
+**The multiplication table so far:** \(dM\,dN = d\langle M,N\rangle\), \(dM\,dV = 0\), \(dV\,dV' = 0\). In particular \(dB\,dB = dt\), \(dB\,dt = 0\), \(dt\,dt = 0\). Prop 35 justifies it: in \(\sum\Delta X\,\Delta\widetilde X\), every term with at least one finite variation factor is bounded by (max increment) × (total variation), which tends to 0.
+
+**Why uniqueness matters.** Without it, "the bracket of \(X\)" and "the local martingale part of \(X\)" would be ill-defined. It is also how drifts are identified in practice. If you can write \(X\) as a local martingale plus a finite variation process in two ways, the two finite variation parts coincide. This is the principle behind "a continuous local martingale that is also of finite variation is constant", and behind pricing arguments (zero drift under the risk-neutral measure).
+
+**Example.** \(X_t = B_t+\mu t\): \(M = B\), \(V = \mu t\), \(\langle X\rangle_t = t\). And \(X_t = B_t^2\) is a semimartingale with \(M = B^2-t\) and \(V = t\), so \(\langle B^2\rangle = \langle B^2-t\rangle\). Itô will give \(\langle B^2\rangle_t = 4\int_0^tB_s^2\,ds\).
+
+===NOTE===
+TITLE: Part 5 — Cheat sheet: the facts to have at hand during the lecture
+CONTENT:
+**Brownian motion.** Centred Gaussian, continuous, \(\mathbb E[B_sB_t] = s\wedge t\), independent increments \(B_t-B_s\sim\mathcal N(0,t-s)\). Invariant under \(-B\), \(cB_{\cdot/c^2}\), \(tB_{1/t}\), \(B_{s+\cdot}-B_s\). Paths are \((\frac12-\delta)\)-Hölder, not \(\frac12\)-Hölder, and have infinite variation on every interval.
+
+**Martingales of BM.** \(B_t\), \(B_t^2-t\), \(e^{\theta B_t-\theta^2t/2}\). Generator \(\frac12f''\), and \(u = P_tf\) solves \(\partial_tu = \frac12u''\).
+
+**Hitting times.** \(\tau_a<\infty\) a.s., \(\mathbb E\tau_a = \infty\), \(\tau_a\overset d=a^2/B_1^2\), \(\mathbb E e^{-\lambda\tau_a} = e^{-a\sqrt{2\lambda}}\), \(\sup_{s\le t}B_s\overset d=|B_t|\).
+
+**Tools.** Doob: \(\mathbb E\sup_{s\le t}|M_s|^2\le4\mathbb EM_t^2\). Optional stopping needs closed \(M\) or bounded times. \(M^\tau\) is a martingale. A local martingale is a martingale if \(\mathbb E\sup_{s\le t}|M_s|<\infty\). A positive local martingale is a supermartingale. Localising sequence: \(\inf\{t:|M_t|\ge n\}\).
+
+**Brackets.** \(\langle M\rangle\): the unique continuous increasing process with \(M^2-\langle M\rangle\) a local martingale, equal to the limit in probability of \(\sum(\Delta M)^2\). \(\langle B\rangle_t = t\). \(\langle M^\tau\rangle = \langle M\rangle^\tau\). \(\mathbb E\langle M\rangle_t<\infty\) ⇔ \(L^2\) martingale, and then \(\mathbb EM_t^2 = \mathbb E\langle M\rangle_t\). Local martingale + finite variation ⇒ constant. \(\langle X\rangle = \langle M\rangle\) for \(X = X_0+M+V\).
+
+**Multiplication table.** \(dM\,dN = d\langle M,N\rangle\), \(dB\,dB = dt\), anything × \(dV\) = 0.
+
+===NOTE===
+TITLE: What probably comes next: stochastic integration and Itô's formula
+CONTENT:
+Hoffmann's notes stop at the end of Chapter 4. The following is the standard next step (Le Gall, *Brownian Motion, Martingales, and Stochastic Calculus*, ch. 5, which Hoffmann's notes follow closely). It is a guide for listening, not his text.
+
+**1. The space of integrands.** \(L^2(M)\) is the space of progressive \(H\) with \(\mathbb E\int_0^\infty H_s^2\,d\langle M\rangle_s<\infty\), for \(M\) an \(L^2\)-bounded continuous martingale. Elementary processes are \(H = \sum_iH_{(i)}\mathbf 1_{(t_i,t_{i+1}]}\) with \(H_{(i)}\) bounded and \(\mathcal F_{t_i}\)-measurable. For them,
+\[
+(H\cdot M)_t = \sum_iH_{(i)}\big(M_{t_{i+1}\wedge t}-M_{t_i\wedge t}\big).
+\]
+These are the sums \(X^n\) of Lemma 23, with left-point evaluation.
+
+**2. Itô isometry.** \(\mathbb E[(H\cdot M)_\infty^2] = \mathbb E\int H^2\,d\langle M\rangle\). This is Thm 25 applied to \(H\cdot M\). It extends \(H\mapsto H\cdot M\) by density to all of \(L^2(M)\), exactly as the Wiener integral was extended from step functions (Ch1).
+
+**3. Characterisation.** \(H\cdot M\) is the unique continuous \(L^2\)-bounded martingale with \(\langle H\cdot M,N\rangle = H\cdot\langle M,N\rangle\) for every \(N\). Kunita–Watanabe makes the right side meaningful. In particular \(\langle H\cdot M\rangle = H^2\cdot\langle M\rangle\).
+
+**4. Localisation.** For a local martingale \(M\) and progressive \(H\) with \(\int_0^tH^2\,d\langle M\rangle<\infty\) a.s., \(H\cdot M\) is a **local** martingale. This is why local martingales were introduced. For a semimartingale, \(H\cdot X = H\cdot M+H\cdot V\).
+
+**5. Itô's formula.** For \(f\in C^2\) and a continuous semimartingale \(X\),
+\[
+f(X_t) = f(X_0)+\int_0^tf'(X_s)\,dX_s+\frac12\int_0^tf''(X_s)\,d\langle X\rangle_s.
+\]
+Proof idea: Taylor at order 2 along a subdivision, \(\sum f'(X_{t_{i-1}})\Delta X\to\int f'\,dX\), and \(\sum\frac12f''(X_{t_{i-1}})(\Delta X)^2\to\frac12\int f''\,d\langle X\rangle\). The second limit is a weighted version of Thm 20 and Prop 35. For BM: \(B_t^2 = 2\int_0^tB\,dB+t\), and \(e^{\theta B_t-\theta^2t/2} = 1+\theta\int_0^te^{\theta B_s-\theta^2s/2}\,dB_s\).
+
+**6. Then, usually:** Lévy's characterisation (a continuous local martingale with \(\langle M\rangle_t = t\) is a BM), Dubins–Schwarz, the Burkholder–Davis–Gundy inequalities (announced in Ch3 Thm 19 and Ch4 Rem 26), and Girsanov's theorem.
+
+**During the lecture, keep in mind:** every new definition will be made first for elementary or bounded objects and then extended by an isometry or by localisation. Every new bracket will be computed with the uniqueness in Thm 20 or Prop 29(ii).
