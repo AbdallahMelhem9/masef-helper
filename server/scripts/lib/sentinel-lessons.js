@@ -5,7 +5,8 @@ const SINGLE = new Set(['KIND', 'TITLE', 'IMPORTANCE', 'HIGHLIGHT', 'DESCRIPTION
 const KEYS = ['KIND', 'TITLE', 'IMPORTANCE', 'HIGHLIGHT', 'DESCRIPTION', 'INTRO', 'STATEMENT', 'PROOF', 'REFRESH', 'EXPLANATION', 'DEEP', 'EXAMPLE', 'NOTE', 'CONTENT'];
 const KEY_RE = new RegExp(`^(${KEYS.join('|')}):\\s*(.*)$`);
 
-export function parseFile(text) {
+export function parseFile(raw) {
+  const text = raw.replace(/\r\n/g, '\n');
   const items = [];
   const chunks = text.split(/^===(LESSON|BLOCK|NOTE)===\s*$/m);
   for (let i = 1; i < chunks.length; i += 2) {
