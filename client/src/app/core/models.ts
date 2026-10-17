@@ -160,3 +160,19 @@ export interface CodingProblem {
 export interface CodingFirmDetail extends Omit<CodingFirm, 'solved'> {
   problems: CodingProblem[];
 }
+
+// The same problems grouped by topic family (graph, DP, string...).
+export interface CodingTopic {
+  key: string;
+  label: string;
+  count: number;
+  solved: number;
+  subs: string[];
+}
+
+export interface CodingTopicDetail {
+  key: string;
+  name: string;
+  subs: { tag: string; count: number }[];
+  problems: CodingProblem[];
+}

@@ -1,9 +1,10 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
-import { CodingSummary } from '../../core/models';
+import { CodingSummary, CodingTopic } from '../../core/models';
 
 // /coding: the finance firms with LeetCode lists, grouped by kind of firm.
+// /coding/topics: the same problems by topic family.
 @Component({
   selector: 'app-coding-home',
   imports: [RouterLink],
@@ -12,8 +13,11 @@ import { CodingSummary } from '../../core/models';
 })
 export class CodingHome implements OnInit {
   private api = inject(ApiService);
+  private route = inject(ActivatedRoute);
 
+  view: 'firms' | 'topics' = this.route.snapshot.data['view'] ?? 'firms';
   data = signal<CodingSummary | null>(null);
+  topics = signal<CodingTopic[] | null>(null);
   error = signal('');
   query = signal('');
 
@@ -31,6 +35,11 @@ export class CodingHome implements OnInit {
       .getCoding()
       .then((d) => this.data.set(d))
       .catch((err) => this.error.set(err?.error?.error || 'Could not load the coding lists'));
+    if (this.view === 'topics')
+      this.api
+        .getCodingTopics()
+        .then((t) => this.topics.set(t))
+        .catch((err) => this.error.set(err?.error?.error || 'Could not load the topics'));
   }
 
   pct(done: number, total: number): number {

@@ -15,6 +15,7 @@ import { PrepHub } from './pages/prep/prep-hub';
 import { PrepGame } from './pages/prep/prep-game';
 import { CodingHome } from './pages/coding/coding-home';
 import { CodingFirm } from './pages/coding/coding-firm';
+import { CodingTopicPage } from './pages/coding/coding-topic';
 import { Agenda } from './pages/agenda/agenda';
 
 export const routes: Routes = [
@@ -41,7 +42,9 @@ export const routes: Routes = [
       { path: 'teasers/:section', component: TeaserBrowse, canActivate: [teaserGuard] },
       { path: 'teasers/:section/:category', component: TeaserBrowse, canActivate: [teaserGuard] },
       { path: 'teaser/:slug', component: TeaserPage, canActivate: [teaserGuard] },
-      { path: 'coding', component: CodingHome, canActivate: [teaserGuard] },
+      { path: 'coding', component: CodingHome, canActivate: [teaserGuard], data: { view: 'firms' } },
+      { path: 'coding/topics', component: CodingHome, canActivate: [teaserGuard], data: { view: 'topics' } },
+      { path: 'coding/topics/:topic', component: CodingTopicPage, canActivate: [teaserGuard] },
       { path: 'coding/:firm', component: CodingFirm, canActivate: [teaserGuard] },
       { path: 'prep/trading', component: PrepHub, canActivate: [teaserGuard], data: { kind: 'trading' } },
       { path: 'prep/math', component: PrepHub, canActivate: [teaserGuard], data: { kind: 'math' } },

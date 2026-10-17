@@ -688,6 +688,82 @@ app.get('/api/coding/firms/:firm', requireAuth, requireTeaserAccess, async (req,
   });
 });
 
+// Topic view: LeetCode tags grouped into a few families. A problem sits in
+// every family one of its tags belongs to; "Others" takes what none claims.
+const CODING_TOPICS = [
+  { key: 'graph', label: 'Graph', tags: ['Graph Theory', 'Breadth-First Search', 'Depth-First Search', 'Tree', 'Binary Tree', 'Binary Search Tree', 'Union-Find', 'Topological Sort', 'Shortest Path', "Dijkstra's Algorithm", 'Bellman–Ford Algorithm', 'Floyd–Warshall Algorithm', '0-1 BFS', 'A* Search', 'Bidirectional Search', 'Heuristic Search', 'Directed Acyclic Graph', 'Bipartite Graph', 'Graph Coloring', 'Lowest Common Ancestor', 'Binary Lifting', 'Eulerian Circuit', 'Eulerian Path', 'Semi-Eulerian Graph', 'Hamiltonian Path', 'Strongly Connected Component', "Kosaraju's Algorithm", "Tarjan's SCC Algorithm", 'Biconnected Component', 'Bridge (Graph)', 'Articulation Point', 'Flow Network', 'Maximum Flow', 'Edmonds–Karp Algorithm', "Dinic's Algorithm", 'Push-Relabel Algorithm', 'MPM Algorithm', 'Matching (Graph)', 'Maximum Matching', 'Perfect Matching', 'Hungarian Algorithm', 'Successive Shortest Path Algorithm'] },
+  { key: 'dp', label: 'Dynamic programming', tags: ['Dynamic Programming', 'Memoization', 'DP on Trees', 'Knapsack Problem', '0-1 Knapsack', 'Complete Knapsack', 'Longest Increasing Subsequence', 'Longest Common Subsequence', 'Bitmask'] },
+  { key: 'string', label: 'String', tags: ['String', 'String Matching', 'Trie', 'Rolling Hash', 'Knuth–Morris–Pratt Algorithm', 'Z Algorithm', 'Manacher', 'Boyer–Moore String-Search Algorithm', 'Aho–Corasick Algorithm', 'Suffix Array', 'Suffix Tree', 'Suffix Automaton', 'Lyndon Factorization', 'Lexicographically Minimal String Rotation', 'Bracket Sequences'] },
+  { key: 'two-pointers', label: 'Two pointers', tags: ['Two Pointers', 'Sliding Window'] },
+  { key: 'divide-conquer', label: 'Divide and conquer', tags: ['Divide and Conquer', 'Binary Search', 'Merge Sort', 'Quicksort', 'Quickselect', 'Ternary Search', 'Meet in the Middle'] },
+  { key: 'linked-list', label: 'Linked list', tags: ['Linked List', 'Doubly-Linked List', "Floyd's Cycle Finding Algorithm"] },
+  { key: 'others', label: 'Others', tags: [] },
+];
+{
+  const claimed = new Set(CODING_TOPICS.flatMap((t) => t.tags));
+  const inTopic = (t, p) => (t.key === 'others' ? !p.topics.some((x) => claimed.has(x)) : p.topics.some((x) => t.tags.includes(x)));
+  // Per problem: every firm that asks it, its best score and whether any firm reported it lately.
+  const asked = {};
+  for (const f of CODING.firms)
+    for (const i of CODING.lists[f.slug]) {
+      const a = (asked[i.slug] ??= { askedBy: [], score: 0, recent: false, sources: new Set() });
+      a.askedBy.push(f.name);
+      a.score = Math.max(a.score, i.score);
+      a.recent ||= i.recent;
+      i.sources.forEach((s) => a.sources.add(s));
+    }
+  for (const t of CODING_TOPICS) {
+    t.slugs = Object.keys(CODING.problems).filter((s) => inTopic(t, CODING.problems[s]) && asked[s]);
+    if (t.key === 'others') t.tags = [...new Set(t.slugs.flatMap((s) => CODING.problems[s].topics))];
+    // Most-asked first: more firms, then higher frequency score.
+    t.slugs.sort((a, b) => asked[b].askedBy.length - asked[a].askedBy.length || asked[b].score - asked[a].score);
+  }
+  CODING.asked = asked;
+}
+
+const topicSubs = (t) => {
+  const n = {};
+  for (const s of t.slugs) for (const x of CODING.problems[s].topics) if (t.tags.includes(x)) n[x] = (n[x] || 0) + 1;
+  return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([tag, count]) => ({ tag, count }));
+};
+
+app.get('/api/coding/topics', requireAuth, requireTeaserAccess, async (req, res) => {
+  const states = await codingStateMap(req.user.id);
+  res.json(
+    CODING_TOPICS.map((t) => ({
+      key: t.key,
+      label: t.label,
+      count: t.slugs.length,
+      solved: t.slugs.filter((s) => states.get(s)?.solved).length,
+      subs: topicSubs(t).slice(0, 4).map((x) => x.tag),
+    }))
+  );
+});
+
+app.get('/api/coding/topics/:topic', requireAuth, requireTeaserAccess, async (req, res) => {
+  const t = CODING_TOPICS.find((x) => x.key === req.params.topic);
+  if (!t) return res.status(404).json({ error: 'Topic not found' });
+  const states = await codingStateMap(req.user.id);
+  res.json({
+    key: t.key,
+    name: t.label,
+    subs: topicSubs(t),
+    problems: t.slugs.map((slug) => {
+      const a = CODING.asked[slug];
+      return {
+        ...CODING.problems[slug],
+        slug,
+        score: a.score,
+        recent: a.recent,
+        sources: [...a.sources],
+        askedBy: a.askedBy,
+        solved: !!states.get(slug)?.solved,
+        notes: states.get(slug)?.notes || '',
+      };
+    }),
+  });
+});
+
 const codingProblem = (req, res) => {
   if (CODING.problems[req.params.slug]) return true;
   res.status(404).json({ error: 'Problem not found' });

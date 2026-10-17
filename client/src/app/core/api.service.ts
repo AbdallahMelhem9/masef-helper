@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { ChatMessage, CodingFirmDetail, CodingSummary, Course, Lesson, Pdf, Section, Teaser, TeaserSummary } from './models';
+import { ChatMessage, CodingFirmDetail, CodingSummary, CodingTopic, CodingTopicDetail, Course, Lesson, Pdf, Section, Teaser, TeaserSummary } from './models';
 
 // How long the tutor's chat answer should be; 'auto' lets it read the wanted
 // length off the question itself.
@@ -71,6 +71,14 @@ export class ApiService {
 
   getCodingFirm(firm: string): Promise<CodingFirmDetail> {
     return firstValueFrom(this.http.get<CodingFirmDetail>(`/api/coding/firms/${firm}`));
+  }
+
+  getCodingTopics(): Promise<CodingTopic[]> {
+    return firstValueFrom(this.http.get<CodingTopic[]>('/api/coding/topics'));
+  }
+
+  getCodingTopic(topic: string): Promise<CodingTopicDetail> {
+    return firstValueFrom(this.http.get<CodingTopicDetail>(`/api/coding/topics/${topic}`));
   }
 
   setCodingSolved(slug: string, solved: boolean): Promise<{ ok: boolean; solved: boolean }> {

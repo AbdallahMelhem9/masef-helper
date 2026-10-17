@@ -1,0 +1,94 @@
+@let l = list();
+<div class="coding-tools">
+  <input class="search" type="search" placeholder="Search title, topic or number…" [value]="l.query()" (input)="l.query.set($any($event.target).value); l.shown.set(100)" />
+  <div class="tool-row">
+    @for (d of l.DIFFS; track d) {
+      <button type="button" [class]="'head-btn diff-btn d-' + d" [class.on]="l.prefs().diffs.includes(d)" (click)="l.toggleDiff(d)">
+        {{ d }} <span class="n">{{ l.diffCounts()[d] }}</span>
+      </button>
+    }
+    <span class="tool-sep"></span>
+    <button type="button" class="head-btn" [class.on]="l.prefs().recentOnly" (click)="l.setPref('recentOnly', !l.prefs().recentOnly)">Last 3 months</button>
+    <button type="button" class="head-btn" [class.on]="l.prefs().hideSolved" (click)="l.setPref('hideSolved', !l.prefs().hideSolved)">Hide solved</button>
+    <label class="sort">
+      Sort
+      <select [value]="l.prefs().sort" (change)="l.setPref('sort', $any($event.target).value)">
+        <option value="frequency">Most asked</option>
+        <option value="difficulty">Difficulty</option>
+        <option value="number">Problem number</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<p class="count list-count">{{ l.visible().length }} shown</p>
+
+<ol class="lc-list">
+  @for (p of l.visible().slice(0, l.shown()); track p.slug) {
+    <li class="lc-item" [class.solved]="p.solved">
+      <div class="lc-row">
+        <button
+          type="button"
+          class="tick"
+          [class.on]="p.solved"
+          [attr.aria-pressed]="p.solved"
+          [title]="p.solved ? 'Solved — click to untick' : 'Mark as solved'"
+          (click)="l.toggleSolved(p)"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+        </button>
+        <div class="lc-main">
+          <a class="lc-title" [href]="'https://leetcode.com/problems/' + p.slug + '/'" target="_blank" rel="noopener">
+            @if (p.id) {
+              <span class="lc-num">{{ p.id }}.</span>
+            }
+            {{ p.title }}
+          </a>
+          @if (p.topics.length) {
+            <span class="lc-topics">{{ p.topics.slice(0, 4).join(' · ') }}</span>
+          }
+        </div>
+        @if (p.recent) {
+          <span class="recent-tag" title="Reported in the last 3 months">recent</span>
+        }
+        <span [class]="'diff d-' + p.difficulty">{{ p.difficulty || '?' }}</span>
+        <span class="freq" [title]="'Frequency score ' + p.score + ' · in ' + p.sources.length + ' of 4 lists'">
+          <span [style.width.%]="p.score * 100"></span>
+        </span>
+        <button type="button" class="head-btn notes-btn" [class.on]="l.open().has(p.slug)" [class.has]="p.notes.trim()" (click)="l.toggleNotes(p.slug)">
+          Notes
+        </button>
+      </div>
+      @if (l.open().has(p.slug)) {
+        <div class="lc-notes">
+          <textarea
+            rows="4"
+            placeholder="Your approach, complexity, the trick you missed…"
+            [value]="p.notes"
+            (input)="l.onNotes(p.slug, $any($event.target).value)"
+            (blur)="l.saveNotes(p.slug)"
+          ></textarea>
+          <div class="notes-foot">
+            <span>
+              @if (p.askedBy.length) {
+                {{ askedLabel() }} {{ p.askedBy.join(', ') }}
+              }
+            </span>
+            <span class="save-state">
+              @switch (l.saveState()[p.slug]) {
+                @case ('saving') { Saving&hellip; }
+                @case ('saved') { Saved }
+                @case ('error') { <span class="bad">Not saved — check your connection</span> }
+              }
+            </span>
+          </div>
+        </div>
+      }
+    </li>
+  } @empty {
+    <p class="loading">Nothing matches these filters.</p>
+  }
+</ol>
+@if (l.visible().length > l.shown()) {
+  <button type="button" class="head-btn more" (click)="l.shown.set(l.shown() + 100)">Show {{ l.visible().length - l.shown() > 100 ? 100 : l.visible().length - l.shown() }} more</button>
+}

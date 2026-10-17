@@ -1,0 +1,83 @@
+<div class="page">
+  <nav class="crumbs">
+    <a routerLink="/teasers">Interview prep</a>
+    <span class="crumb-sep">/</span><a routerLink="/coding">Coding prep</a>
+    <span class="crumb-sep">/</span><a routerLink="/coding/topics">By topic</a>
+    <span class="crumb-sep">/</span><span>{{ topic()?.name }}</span>
+  </nav>
+
+  @if (error()) {
+    <p class="error-note">{{ error() }}</p>
+  } @else if (!topic()) {
+    <p class="loading">Loading&hellip;</p>
+  } @else {
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Coding prep &middot; by topic</p>
+        <h1>{{ topic()!.name }}{{ sub() ? ' · ' + sub() : '' }}</h1>
+      </div>
+      <div class="overall">
+        <div class="progress-line">
+          <div class="bar"><span [style.width.%]="pct(scopedSolved(), scoped().length)"></span></div>
+          <span class="count">{{ scopedSolved() }} / {{ scoped().length }} solved</span>
+        </div>
+      </div>
+    </header>
+
+    @if (topic()!.subs.length > 1) {
+      <div class="facet">
+        <p class="facet-label">Sub-topic</p>
+        <div class="chips">
+          <button type="button" class="head-btn" [class.on]="!sub()" (click)="pick('sub', '')">All <span class="n">{{ problems().length }}</span></button>
+          @for (s of shownSubs(); track s.tag) {
+            <button type="button" class="head-btn" [class.on]="sub() === s.tag" (click)="pick('sub', s.tag)">
+              {{ s.tag }} <span class="n">{{ s.count }}</span>
+            </button>
+          }
+          @if (topic()!.subs.length > shownSubs().length || allSubs()) {
+            <button type="button" class="head-btn more-chip" (click)="allSubs.set(!allSubs())">
+              {{ allSubs() ? 'Fewer' : '+' + (topic()!.subs.length - shownSubs().length) + ' more' }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="facet-panels">
+      <div class="facet">
+        <p class="facet-label">Firms that ask {{ sub() || topic()!.name.toLowerCase() }}</p>
+        <div class="chips">
+          @for (f of shownFirms(); track f.name) {
+            <button type="button" class="head-btn" [class.on]="firm() === f.name" [title]="f.solved + ' of ' + f.count + ' solved'" (click)="pick('firm', f.name)">
+              {{ f.name }} <span class="n">{{ f.count }}</span>
+            </button>
+          }
+          @if (firms().length > shownFirms().length || allFirms()) {
+            <button type="button" class="head-btn more-chip" (click)="allFirms.set(!allFirms())">
+              {{ allFirms() ? 'Fewer' : '+' + (firms().length - shownFirms().length) + ' more' }}
+            </button>
+          }
+        </div>
+      </div>
+      <div class="facet">
+        <p class="facet-label">Comes with</p>
+        <div class="chips">
+          @for (t of shownOthers(); track t.tag) {
+            <button type="button" class="head-btn" [class.on]="other() === t.tag" (click)="pick('other', t.tag)">
+              {{ t.tag }} <span class="n">{{ t.count }}</span>
+            </button>
+          } @empty {
+            <span class="count">Nothing else</span>
+          }
+          @if (others().length > shownOthers().length || allTopics()) {
+            <button type="button" class="head-btn more-chip" (click)="allTopics.set(!allTopics())">
+              {{ allTopics() ? 'Fewer' : '+' + (others().length - shownOthers().length) + ' more' }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <app-coding-rows [list]="this" askedLabel="Asked by" />
+  }
+</div>

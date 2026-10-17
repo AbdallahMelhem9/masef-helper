@@ -1,7 +1,12 @@
 <div class="page">
   <nav class="crumbs">
     <a routerLink="/teasers">Interview prep</a>
-    <span class="crumb-sep">/</span><span>Coding prep</span>
+    @if (view === 'topics') {
+      <span class="crumb-sep">/</span><a routerLink="/coding">Coding prep</a>
+      <span class="crumb-sep">/</span><span>By topic</span>
+    } @else {
+      <span class="crumb-sep">/</span><span>Coding prep</span>
+    }
   </nav>
 
   <header class="page-head">
@@ -21,11 +26,33 @@
 
   <p class="intro">
     LeetCode problems reported for each firm, merged from four public company-wise lists on GitHub and ordered by how often
-    they come up. Tick a problem once and it counts as solved under every firm that asks it.
+    they come up. Tick a problem once and it counts as solved under every firm and topic that has it.
   </p>
+
+  <div class="view-switch">
+    <a class="head-btn" routerLink="/coding" [class.on]="view === 'firms'">By company</a>
+    <a class="head-btn" routerLink="/coding/topics" [class.on]="view === 'topics'">By topic</a>
+  </div>
 
   @if (error()) {
     <p class="error-note">{{ error() }}</p>
+  } @else if (view === 'topics') {
+    @if (!topics()) {
+      <p class="loading">Loading&hellip;</p>
+    } @else {
+      <div class="cat-grid">
+        @for (t of topics(); track t.key) {
+          <a class="cat-card topic-card" [routerLink]="['/coding/topics', t.key]" [class.all-done]="t.solved === t.count">
+            <h2>{{ t.label }}</h2>
+            <p class="topic-subs">{{ t.subs.join(' · ') }}</p>
+            <div class="progress-line">
+              <div class="bar"><span [style.width.%]="pct(t.solved, t.count)"></span></div>
+              <span class="count">{{ t.solved }} / {{ t.count }}</span>
+            </div>
+          </a>
+        }
+      </div>
+    }
   } @else if (!data()) {
     <p class="loading">Loading&hellip;</p>
   } @else {
@@ -52,9 +79,11 @@
     } @empty {
       <p class="loading">No firm matches.</p>
     }
+  }
+  @if (data(); as d) {
     <p class="credits">
       Sources: liquidslr/leetcode-company-wise-problems, snehasishroy/leetcode-companywise-interview-questions,
-      krishnadey30/LeetCode-Questions-CompanyWise, hxu296/leetcode-company-wise-problems-2022 (MIT). Lists merged {{ data()!.builtAt }}.
+      krishnadey30/LeetCode-Questions-CompanyWise, hxu296/leetcode-company-wise-problems-2022 (MIT). Lists merged {{ d.builtAt }}.
     </p>
   }
 </div>
